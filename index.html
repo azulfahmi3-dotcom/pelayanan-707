@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pelayanan 707">
+  <meta name="description" content="Portal cepat Monitoring Pelayanan 707 berbasis skema hybrid (web statis ringan + Microsoft 365).">
+
+  <title>Monitoring Pelayanan 707 | Portal Cepat</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <!-- Header Informatif -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">707</div>
+        <div class="brand-text">
+          <h1 id="app-title">Monitoring Pelayanan 707</h1>
+          <p id="app-subtitle" class="brand-subtitle">Pintu Masuk Cepat Layanan &amp; Monitoring • Ekosistem Microsoft 365</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="clock-card" aria-label="Waktu saat ini">
+          <span id="live-date" class="clock-date">Memuat tanggal...</span>
+          <time id="live-time" class="clock-time">--:--:--</time>
+        </div>
+
+        <div class="header-actions">
+          <button type="button"
+                  id="tv-mode-toggle"
+                  class="btn btn-outline-light"
+                  aria-pressed="false">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            <span id="tv-mode-label">Mode TV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Kotak Pencarian Cepat -->
+    <section class="search-section" aria-label="Pencarian menu dan solusi">
+      <div class="search-box">
+        <label for="quick-search" class="visually-hidden">Cari menu monitoring, formulir, atau solusi Coretax</label>
+        <svg aria-hidden="true" class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="quick-search"
+               type="search"
+               placeholder="Cari menu, nama AR, seksi, atau solusi (misal: PKP, Fajar, Pengawasan I, Coretax)..."
+               autocomplete="off">
+        <button type="button" id="clear-search" class="btn-clear" hidden aria-label="Hapus pencarian">
+          &times;
+        </button>
+      </div>
+      <p id="search-status" class="search-status" aria-live="polite"></p>
+      <div id="quick-ar-results" class="quick-ar-results" hidden aria-label="Hasil cepat nomor HP AR"></div>
+    </section>
+
+    <!-- Petugas TPT & Helpdesk Hari Ini (Paling Atas) -->
+    <section id="piket-section" class="piket-section" aria-labelledby="piket-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="piket-heading">Petugas TPT &amp; Helpdesk Hari Ini</h2>
+          <p class="section-desc">
+            <span id="piket-subtitle">Pembagian tugas loket TPT dan layanan Helpdesk (Sesi Pagi &amp; Sesi Siang).</span>
+            <span id="cloud-sync-pill" class="cloud-pill" hidden>☁️ Cloud Sync</span>
+          </p>
+        </div>
+        <div class="piket-header-actions">
+          <button type="button" id="edit-piket-btn" class="btn btn-outline-dark">
+            <span aria-hidden="true">📅</span> Kelola / Tukar Jadwal
+          </button>
+          <a id="piket-jadwal-link"
+             class="btn btn-outline-dark"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span>🔒 Jadwal Lengkap M365</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="piket-grid" class="piket-grid">
+        <!-- Dirender oleh app.js dari config.js -->
+      </div>
+    </section>
+
+    <!-- Daftar Menu Terkelompok -->
+    <section id="menu-section" class="menu-section" aria-labelledby="menu-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="menu-heading">Menu Layanan &amp; Monitoring</h2>
+          <p class="section-desc">Seluruh data Wajib Pajak, rekap, dan direktori internal tetap terkunci akun dinas Microsoft 365.</p>
+        </div>
+        <span class="security-pill">
+          <span aria-hidden="true">🔒</span> Terintegrasi Akun Dinas M365
+        </span>
+      </div>
+
+      <div id="menu-groups" class="menu-groups">
+        <!-- Dirender oleh app.js dari config.js -->
+      </div>
+
+      <p id="menu-empty" class="empty-state" hidden>
+        Tidak ada menu yang cocok dengan kata kunci pencarian Anda.
+      </p>
+    </section>
+
+    <!-- Direktori Nomor HP AR (Untuk WP) -->
+    <section id="ar-section" class="ar-section" aria-labelledby="ar-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="ar-heading">Nomor HP AR (Untuk WP)</h2>
+          <p class="section-desc">Cari nama Account Representative atau pilih seksi pengawasan untuk melihat &amp; menyalin nomor HP.</p>
+        </div>
+        <div id="ar-filters" class="faq-filters" role="group" aria-label="Filter seksi pengawasan AR">
+          <!-- Dirender oleh app.js -->
+        </div>
+      </div>
+
+      <div id="ar-grid" class="ar-grid">
+        <!-- Dirender oleh app.js dari config.js -->
+      </div>
+
+      <p id="ar-empty" class="empty-state" hidden>
+        Tidak ada nama atau nomor HP AR yang cocok dengan pencarian Anda.
+      </p>
+    </section>
+
+    <!-- Bank Solusi / FAQ Umum -->
+    <section id="faq-section" class="faq-section" aria-labelledby="faq-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="faq-heading">Bank Solusi &amp; FAQ Umum</h2>
+          <p class="section-desc">Panduan cepat syarat layanan &amp; penanganan error umum Coretax (tanpa data Wajib Pajak).</p>
+        </div>
+        <div id="faq-filters" class="faq-filters" role="group" aria-label="Filter kategori FAQ">
+          <!-- Dirender oleh app.js -->
+        </div>
+      </div>
+
+      <div id="faq-list" class="accordion">
+        <!-- Dirender oleh app.js dari config.js -->
+      </div>
+
+      <p id="faq-empty" class="empty-state" hidden>
+        Tidak ada panduan FAQ yang cocok dengan pencarian Anda.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Monitoring Pelayanan 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
+      </p>
+      <p class="footer-note">
+        Halaman ini bersifat <em>noindex</em> dan tidak menyimpan data Wajib Pajak, NPWP, maupun kontak internal.
+        <button type="button" id="lock-again-btn" class="link-btn" hidden>Kunci Sesi PIN</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Gerbang PIN Sederhana (Native Dialog) -->
+  <dialog id="pin-dialog" class="pin-dialog" aria-labelledby="pin-title">
+    <form id="pin-form" class="pin-card" method="dialog" novalidate>
+      <div class="pin-badge" aria-hidden="true">🔒</div>
+      <h2 id="pin-title">Gerbang Akses Cepat 707</h2>
+      <p class="pin-desc">Masukkan PIN portal untuk membuka daftar pintasan menu &amp; bank solusi.</p>
+
+      <div class="pin-field">
+        <label for="pin-input">PIN Akses</label>
+        <input id="pin-input"
+               type="password"
+               inputmode="numeric"
+               pattern="[0-9]*"
+               autocomplete="one-time-code"
+               placeholder="Masukkan PIN..."
+               required>
+        <p id="pin-error" class="pin-error" role="alert" aria-live="assertive" hidden></p>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Buka Portal</button>
+
+      <p id="pin-hint" class="pin-hint"></p>
+      <p class="pin-security-note">
+        Catatan: PIN ini hanya gerbang akses cepat di layar publik. Keamanan data utama tetap dijaga oleh login akun dinas <strong>Microsoft 365</strong>.
+      </p>
+    </form>
+  </dialog>
+
+  <!-- Dialog Kelola, Tukar Jadwal Visual & Upload Bulanan (3 Tab) -->
+  <dialog id="piket-dialog" class="pin-dialog piket-dialog" aria-labelledby="piket-dialog-title">
+    <div class="piket-shell">
+      <div class="piket-dialog-head">
+        <div>
+          <h2 id="piket-dialog-title">Kelola &amp; Tukar Jadwal</h2>
+          <p class="piket-dialog-sub">Tukar shift antar sesi/tanggal, edit per orang, atau unggah jadwal bulanan.</p>
+        </div>
+        <button type="button" id="close-piket-btn" class="btn-icon-close" aria-label="Tutup dialog">&times;</button>
+      </div>
+
+      <!-- Bar Status & Login Koordinator Supabase (muncul otomatis jika config.supabase diisi) -->
+      <div id="cloud-auth-bar" class="cloud-auth-bar" hidden>
+        <div class="cloud-auth-status">
+          <span id="cloud-auth-label">☁️ Mode Baca Cloud — Masuk akun Koordinator untuk sinkron ke semua HP &amp; PC.</span>
+          <div class="cloud-auth-btns">
+            <button type="button" id="cloud-toggle-login-btn" class="mini-pill">Masuk Koordinator</button>
+            <button type="button" id="cloud-logout-btn" class="mini-pill" hidden>Keluar</button>
+          </div>
+        </div>
+        <form id="cloud-login-form" class="cloud-login-form" hidden>
+          <input id="cloud-email" type="email" autocomplete="username" placeholder="Email koordinator..." required aria-label="Email koordinator">
+          <input id="cloud-password" type="password" autocomplete="current-password" placeholder="Password..." required aria-label="Password koordinator">
+          <button type="submit" id="cloud-login-submit" class="btn btn-primary">Masuk</button>
+        </form>
+      </div>
+
+      <!-- Navigasi 3 Tab -->
+      <div class="piket-tabs" role="tablist" aria-label="Menu kelola jadwal">
+        <button type="button"
+                id="tab-swap"
+                class="piket-tab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-swap"
+                tabindex="0">
+          <span aria-hidden="true">⇄</span> Tukar Jadwal
+        </button>
+        <button type="button"
+                id="tab-edit"
+                class="piket-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-edit"
+                tabindex="-1">
+          <span aria-hidden="true">📅</span> Lihat &amp; Edit
+        </button>
+        <button type="button"
+                id="tab-upload"
+                class="piket-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-upload"
+                tabindex="-1">
+          <span aria-hidden="true">📂</span> Upload Bulanan
+        </button>
+      </div>
+
+      <!-- TAB 1: TUKAR JADWAL VISUAL (PIHAK A ⇄ PIHAK B) -->
+      <section id="panel-swap" class="piket-panel" role="tabpanel" aria-labelledby="tab-swap">
+        <div class="swap-stage">
+          <!-- Kartu Pihak A -->
+          <div class="swap-party-card" data-party="a">
+            <div class="swap-party-head">
+              <span class="party-badge party-badge--a">Pihak A</span>
+              <div class="quick-date-pills">
+                <button type="button" class="mini-pill" data-quick-date="today" data-target="a">Hari Ini</button>
+                <button type="button" class="mini-pill" data-quick-date="tomorrow" data-target="a">Besok</button>
+              </div>
+            </div>
+
+            <div class="swap-date-field">
+              <label for="swap-date-a" class="visually-hidden">Tanggal Pihak A</label>
+              <input id="swap-date-a" type="date">
+            </div>
+
+            <div class="slot-pills" role="group" aria-label="Pilih sesi Pihak A" data-slot-group="a">
+              <button type="button" class="slot-pill" data-slot="sesiPagi.tpt" aria-pressed="true">TPT Pagi</button>
+              <button type="button" class="slot-pill" data-slot="sesiPagi.helpdesk" aria-pressed="false">HD Pagi</button>
+              <button type="button" class="slot-pill" data-slot="sesiSiang.tpt" aria-pressed="false">TPT Siang</button>
+              <button type="button" class="slot-pill" data-slot="sesiSiang.helpdesk" aria-pressed="false">HD Siang</button>
+              <button type="button" class="slot-pill slot-pill--full" data-slot="all" aria-pressed="false">1 Hari Penuh</button>
+            </div>
+
+            <div class="swap-live-preview">
+              <span class="preview-label">Petugas saat ini:</span>
+              <strong id="swap-preview-a" class="preview-names">-</strong>
+            </div>
+          </div>
+
+          <div class="swap-arrow-divider" aria-hidden="true">⇄</div>
+
+          <!-- Kartu Pihak B -->
+          <div class="swap-party-card" data-party="b">
+            <div class="swap-party-head">
+              <span class="party-badge party-badge--b">Pihak B</span>
+              <div class="quick-date-pills">
+                <button type="button" class="mini-pill" data-quick-date="today" data-target="b">Hari Ini</button>
+                <button type="button" class="mini-pill" data-quick-date="tomorrow" data-target="b">Besok</button>
+              </div>
+            </div>
+
+            <div class="swap-date-field">
+              <label for="swap-date-b" class="visually-hidden">Tanggal Pihak B</label>
+              <input id="swap-date-b" type="date">
+            </div>
+
+            <div class="slot-pills" role="group" aria-label="Pilih sesi Pihak B" data-slot-group="b">
+              <button type="button" class="slot-pill" data-slot="sesiPagi.tpt" aria-pressed="false">TPT Pagi</button>
+              <button type="button" class="slot-pill" data-slot="sesiPagi.helpdesk" aria-pressed="false">HD Pagi</button>
+              <button type="button" class="slot-pill" data-slot="sesiSiang.tpt" aria-pressed="true">TPT Siang</button>
+              <button type="button" class="slot-pill" data-slot="sesiSiang.helpdesk" aria-pressed="false">HD Siang</button>
+              <button type="button" class="slot-pill slot-pill--full" data-slot="all" aria-pressed="false">1 Hari Penuh</button>
+            </div>
+
+            <div class="swap-live-preview">
+              <span class="preview-label">Petugas saat ini:</span>
+              <strong id="swap-preview-b" class="preview-names">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pratinjau Hasil Tukar -->
+        <div id="swap-summary-box" class="swap-summary-box" aria-live="polite"></div>
+
+        <button type="button" id="confirm-swap-btn" class="btn btn-primary btn-block">
+          ⇄ Konfirmasi Tukar Jadwal
+        </button>
+      </section>
+
+      <!-- TAB 2: LIHAT & EDIT TANGGAL (BERBASIS CHIP NAMA) -->
+      <section id="panel-edit" class="piket-panel" role="tabpanel" aria-labelledby="tab-edit" hidden>
+        <div class="edit-date-nav">
+          <button type="button" id="edit-prev-day" class="btn btn-outline-dark btn-nav-day" aria-label="Hari sebelumnya">◀</button>
+          <div class="edit-date-center">
+            <label for="edit-date-picker" class="visually-hidden">Pilih tanggal jadwal</label>
+            <input id="edit-date-picker" type="date">
+            <span id="edit-date-label" class="edit-date-human"></span>
+          </div>
+          <button type="button" id="edit-next-day" class="btn btn-outline-dark btn-nav-day" aria-label="Hari berikutnya">▶</button>
+        </div>
+
+        <p class="piket-dialog-desc">Klik <strong>&times;</strong> untuk melepas petugas, atau pilih/ketik nama di bawah tiap sesi untuk menambahkan. Perubahan otomatis tersimpan.</p>
+
+        <div id="chip-editor-grid" class="chip-editor-grid">
+          <!-- 4 kartu slot (TPT Pagi, HD Pagi, TPT Siang, HD Siang) dirender oleh app.js -->
+        </div>
+
+        <datalist id="officer-suggestions"></datalist>
+      </section>
+
+      <!-- TAB 3: UPLOAD JADWAL BULANAN -->
+      <section id="panel-upload" class="piket-panel" role="tabpanel" aria-labelledby="tab-upload" hidden>
+        <div class="upload-status-card">
+          <span class="upload-status-badge">Status Jadwal Tersimpan</span>
+          <p id="monthly-status-text" class="upload-status-main">Belum ada jadwal bulanan diunggah (memakai default).</p>
+        </div>
+
+        <div class="piket-upload-box">
+          <div class="piket-upload-info">
+            <strong>Unggah File Jadwal Bulanan (.csv atau .xlsx)</strong>
+            <p class="piket-dialog-desc">Mendukung file Template CSV maupun file Excel matriks berwarna (<code>Jadwal Helpdesk.xlsx</code>).</p>
+          </div>
+          <div class="piket-upload-controls">
+            <label for="schedule-file-input" class="btn btn-primary btn-upload-label">
+              📂 Pilih File (.csv / .xlsx)
+            </label>
+            <input id="schedule-file-input" type="file" accept=".csv,.xlsx,.xls" class="visually-hidden">
+            <button type="button" id="download-template-btn" class="btn btn-outline-dark">
+              ⬇ Download Template CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="upload-reset-row">
+          <p class="piket-dialog-desc">Ingin mengosongkan semua data unggahan &amp; perubahan lokal di perangkat ini?</p>
+          <button type="button" id="reset-piket-btn" class="btn btn-danger-outline">
+            🗑 Hapus Semua Jadwal Tersimpan
+          </button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Live region & Toast notifikasi (mendukung tombol Batalkan/Undo di top-layer) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

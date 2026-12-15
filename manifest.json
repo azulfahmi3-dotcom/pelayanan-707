@@ -1,7 +1,7 @@
 {
-  "name": "Monitoring Pelayanan 707",
-  "short_name": "Pelayanan 707",
-  "description": "Portal cepat akses menu monitoring, input laporan, dan bank solusi Pelayanan 707 berbasis ekosistem Microsoft 365.",
+  "name": "Monitoring KPP 707",
+  "short_name": "KPP 707",
+  "description": "Portal cepat akses capaian penerimaan, jadwal petugas, menu monitoring, dan bank solusi KPP 707 berbasis ekosistem Microsoft 365.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -15,7 +15,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
@@ -260,15 +260,28 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>
-        <strong>Monitoring KPP 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
-      </p>
-      <p class="footer-note">
-        Halaman ini bersifat <em>noindex</em> dan tidak menyimpan data Wajib Pajak, NPWP, maupun kontak internal.
-        <button type="button" id="lock-again-btn" class="link-btn" hidden>Kunci Sesi PIN</button>
-      </p>
+      <div class="footer-left">
+        <p>
+          <strong>Monitoring KPP 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
+        </p>
+        <p class="footer-note">
+          Halaman ini bersifat <em>noindex</em> dan tidak menyimpan data Wajib Pajak maupun NPWP.
+          <button type="button" id="lock-again-btn" class="link-btn" hidden>Kunci Sesi PIN</button>
+        </p>
+      </div>
+      <div class="footer-credit">
+        <span>Dibuat oleh</span>
+        <strong>Ahmad Zulfahmi</strong>
+        <span class="credit-sep" aria-hidden="true">&bull;</span>
+        <span>KPP Pratama 707</span>
+      </div>
     </div>
   </footer>
+
+  <!-- Watermark halus khusus Mode TV -->
+  <div class="tv-watermark" aria-hidden="true">
+    Monitoring KPP 707 &bull; by <strong>Ahmad Zulfahmi</strong>
+  </div>
 
   <!-- Gerbang PIN Sederhana (Native Dialog) -->
   <dialog id="pin-dialog" class="pin-dialog" aria-labelledby="pin-title">

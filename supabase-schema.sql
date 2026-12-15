@@ -101,5 +101,86 @@ set
   tpt_siang = excluded.tpt_siang,
   hd_siang = excluded.hd_siang;
 
+-- ============================================================================
+-- TABEL DASHBOARD PENERIMAAN KPP PONTIANAK TIMUR
+-- ============================================================================
+create table if not exists public.penerimaan_kpp (
+  id text primary key default 'latest',
+  title text not null default 'Penerimaan KPP Pontianak Timur',
+  date_title text not null default '15 Desember 2026',
+  target numeric not null default 0,
+  realisasi numeric not null default 0,
+  realisasi_label text not null default 'Realisasi',
+  prognosa_pct numeric not null default 95.03,
+  nasional_pct numeric not null default 0,
+  kanwil_pct numeric not null default 0,
+  source_text text not null default '',
+  slogan text not null default 'PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang',
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists trg_penerimaan_kpp_updated_at on public.penerimaan_kpp;
+create trigger trg_penerimaan_kpp_updated_at
+before update on public.penerimaan_kpp
+for each row
+execute function public.set_piket_updated_at();
+
+grant select on table public.penerimaan_kpp to anon, authenticated;
+grant insert, update on table public.penerimaan_kpp to authenticated;
+
+alter table public.penerimaan_kpp enable row level security;
+
+drop policy if exists "penerimaan_select_all" on public.penerimaan_kpp;
+create policy "penerimaan_select_all"
+on public.penerimaan_kpp
+for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "penerimaan_insert_authenticated" on public.penerimaan_kpp;
+create policy "penerimaan_insert_authenticated"
+on public.penerimaan_kpp
+for insert
+to authenticated
+with check (true);
+
+drop policy if exists "penerimaan_update_authenticated" on public.penerimaan_kpp;
+create policy "penerimaan_update_authenticated"
+on public.penerimaan_kpp
+for update
+to authenticated
+using (true)
+with check (true);
+
+insert into public.penerimaan_kpp (
+  id, title, date_title, target, realisasi, realisasi_label,
+  prognosa_pct, nasional_pct, kanwil_pct, source_text, slogan
+)
+values (
+  'latest',
+  'Penerimaan KPP Pontianak Timur',
+  '15 Desember 2026',
+  4102263588000,
+  3454805646198,
+  'Realisasi s.d. 14 Desember 2026',
+  95.03,
+  89.52,
+  83.75,
+  'Coretax, 15 Desember 2026 Pukul 07.30',
+  'PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang'
+)
+on conflict (id) do update
+set
+  title = excluded.title,
+  date_title = excluded.date_title,
+  target = excluded.target,
+  realisasi = excluded.realisasi,
+  realisasi_label = excluded.realisasi_label,
+  prognosa_pct = excluded.prognosa_pct,
+  nasional_pct = excluded.nasional_pct,
+  kanwil_pct = excluded.kanwil_pct,
+  source_text = excluded.source_text,
+  slogan = excluded.slogan;
+
 -- Segarkan cache skema PostgREST agar tabel langsung terbaca oleh Data API
 notify pgrst, 'reload schema';

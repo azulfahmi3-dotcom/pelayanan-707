@@ -1825,3 +1825,407 @@ body.tv-mode .piket-role-list {
   color: #ffffff;
   font-size: 1.15rem;
 }
+
+/* ============================================================================
+   DASHBOARD PENERIMAAN KPP PONTIANAK TIMUR (MOBILE, PC & MODE TV)
+   ============================================================================ */
+.penerimaan-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.kpi-hero-card {
+  background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-800) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 2px solid rgba(245, 183, 0, 0.35);
+}
+
+.kpi-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kpi-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.kpi-status-chip {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(245, 183, 0, 0.2);
+  color: var(--gold-400);
+  border: 1px solid rgba(245, 183, 0, 0.45);
+}
+
+.kpi-hero-value-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.kpi-hero-value {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-400);
+  letter-spacing: -0.02em;
+}
+
+.kpi-hero-sub {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.kpi-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kpi-progress-track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: visible;
+}
+
+.kpi-progress-fill {
+  block-size: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-500) 0%, #34d399 100%);
+  transition: inline-size 0.35s ease;
+}
+
+.kpi-progress-marker {
+  position: absolute;
+  inset-block: -4px;
+  inline-size: 3px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.kpi-progress-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-prognosa {
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.kpi-benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-block-start: auto;
+}
+
+.benchmark-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.benchmark-label {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.benchmark-val {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.benchmark-diff {
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-diff--up {
+  color: #6ee7b7;
+}
+
+.benchmark-diff--down {
+  color: #fca5a5;
+}
+
+.kpi-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.kpi-metric-card {
+  min-inline-size: 0;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-inline-start: 4px solid var(--navy-800);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.kpi-metric-card--highlight {
+  border-inline-start: 4px solid #10b981;
+}
+
+.kpi-metric-card--warn {
+  border-inline-start: 4px solid var(--gold-500);
+}
+
+.kpi-metric-card--danger {
+  border-inline-start: 4px solid #dc2626;
+}
+
+.kpi-metric-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.kpi-metric-label {
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-weight: 700;
+  color: var(--navy-800);
+  line-height: 1.25;
+}
+
+.kpi-metric-card--highlight .kpi-metric-label {
+  color: #0f6b3e;
+}
+
+.kpi-metric-card--warn .kpi-metric-label {
+  color: #9a3412;
+}
+
+.kpi-metric-card--danger .kpi-metric-label {
+  color: var(--danger-text);
+}
+
+.kpi-short-pill {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-short-pill--success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.kpi-short-pill--warn {
+  background: var(--gold-100);
+  color: #7a5800;
+}
+
+.kpi-short-pill--danger {
+  background: #fee2e2;
+  color: var(--danger-text);
+}
+
+.kpi-metric-amount {
+  font-size: clamp(0.95rem, 1.45vw, 1.22rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy-900);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.kpi-amount--warn {
+  color: #9a3412;
+}
+
+.kpi-amount--danger {
+  color: var(--danger-text);
+}
+
+.penerimaan-footer {
+  margin-block-start: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+}
+
+.penerimaan-source {
+  color: var(--text-muted);
+}
+
+.penerimaan-slogan {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-500) 0%, var(--gold-400) 100%);
+  color: var(--navy-950);
+  font-weight: 800;
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form Update Penerimaan */
+.penerimaan-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.penerimaan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.penerimaan-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.penerimaan-field input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  background: var(--bg-surface);
+}
+
+.penerimaan-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .kpi-metrics-grid,
+  .penerimaan-form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .penerimaan-field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .penerimaan-layout {
+    grid-template-columns: 1.05fr 1.35fr;
+  }
+}
+
+/* Mode TV untuk Dashboard Penerimaan */
+body.tv-mode #edit-penerimaan-btn {
+  display: none;
+}
+
+body.tv-mode .kpi-hero-card {
+  background: linear-gradient(145deg, #0e2545 0%, #163a6b 100%);
+  border-color: var(--gold-500);
+  padding: 1.75rem;
+}
+
+body.tv-mode .kpi-hero-value {
+  font-size: 4.25rem;
+}
+
+body.tv-mode .benchmark-val {
+  font-size: 1.65rem;
+}
+
+body.tv-mode .benchmark-diff {
+  font-size: 0.95rem;
+}
+
+body.tv-mode .kpi-metric-card {
+  background: #102a4c;
+  border-color: #2b4f82;
+  padding: 1.35rem;
+}
+
+body.tv-mode .kpi-metric-label {
+  color: #93c5fd;
+  font-size: 1.2rem;
+}
+
+body.tv-mode .kpi-metric-card--highlight .kpi-metric-label {
+  color: #6ee7b7;
+}
+
+body.tv-mode .kpi-metric-card--warn .kpi-metric-label {
+  color: var(--gold-400);
+}
+
+body.tv-mode .kpi-metric-card--danger .kpi-metric-label {
+  color: #fca5a5;
+}
+
+body.tv-mode .kpi-metric-amount {
+  color: #ffffff;
+  font-size: clamp(1.05rem, 1.65vw, 1.42rem);
+  white-space: nowrap;
+}
+
+body.tv-mode .kpi-amount--warn {
+  color: var(--gold-400);
+}
+
+body.tv-mode .kpi-amount--danger {
+  color: #fca5a5;
+}
+
+body.tv-mode .penerimaan-source {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+}
+
+body.tv-mode .penerimaan-slogan {
+  font-size: 1rem;
+  padding: 0.5rem 1.2rem;
+}

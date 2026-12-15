@@ -14,7 +14,7 @@
 
 window.PORTAL_CONFIG = {
   // Identitas Portal
-  appName: "Monitoring Pelayanan 707",
+  appName: "Monitoring KPP 707",
   appSubtitle: "Pintu Masuk Cepat Layanan & Monitoring • Ekosistem Microsoft 365",
   officeLabel: "KPP Pratama 707",
 
@@ -22,9 +22,9 @@ window.PORTAL_CONFIG = {
   // Catatan: PIN ini hanya gerbang awal agar tidak terbuka sembarangan di layar publik.
   // Keamanan data utama tetap dilindungi oleh login akun dinas Microsoft 365.
   pinGate: {
-    enabled: true,         // Ubah ke false jika ingin menonaktifkan layar PIN
-    pin: "0707",           // PIN default (4 digit atau lebih)
-    hint: "PIN default purwarupa: 0707 (dapat diubah di config.js)"
+    enabled: false,        // Dinonaktifkan agar langsung terbuka tanpa PIN
+    pin: "0707",
+    hint: ""
   },
 
   // ==========================================================================
@@ -36,7 +36,24 @@ window.PORTAL_CONFIG = {
   supabase: {
     url: "https://mvepdioqneaustzvhpta.supabase.co",
     publishableKey: "sb_publishable_wrcWLJlfx8GVQEp_aG6quQ_QPjDYLMm",
-    table: "piket_schedules"
+    table: "piket_schedules",
+    penerimaanTable: "penerimaan_kpp"
+  },
+
+  // ==========================================================================
+  // DASHBOARD PENERIMAAN KPP PONTIANAK TIMUR (DEFAULT)
+  // ==========================================================================
+  penerimaan: {
+    title: "Penerimaan KPP Pontianak Timur",
+    dateTitle: "15 Desember 2026",
+    target: 4102263588000,
+    realisasi: 3454805646198,
+    realisasiLabel: "Realisasi s.d. 14 Desember 2026",
+    prognosaPct: 95.03,
+    nasionalPct: 89.52,
+    kanwilPct: 83.75,
+    sourceText: "Coretax, 15 Desember 2026 Pukul 07.30",
+    slogan: "PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang"
   },
 
   // ==========================================================================

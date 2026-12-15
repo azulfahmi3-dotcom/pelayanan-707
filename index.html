@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#0b1f3a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Pelayanan 707">
-  <meta name="description" content="Portal cepat Monitoring Pelayanan 707 berbasis skema hybrid (web statis ringan + Microsoft 365).">
+  <meta name="apple-mobile-web-app-title" content="KPP 707">
+  <meta name="description" content="Portal cepat Monitoring KPP 707 berbasis skema hybrid (web statis ringan + Microsoft 365).">
 
-  <title>Monitoring Pelayanan 707 | Portal Cepat</title>
+  <title>Monitoring KPP 707 | Portal Cepat</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon.svg">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
@@ -26,7 +26,7 @@
       <div class="brand-block">
         <div class="brand-badge" aria-hidden="true">707</div>
         <div class="brand-text">
-          <h1 id="app-title">Monitoring Pelayanan 707</h1>
+          <h1 id="app-title">Monitoring KPP 707</h1>
           <p id="app-subtitle" class="brand-subtitle">Pintu Masuk Cepat Layanan &amp; Monitoring • Ekosistem Microsoft 365</p>
         </div>
       </div>
@@ -74,7 +74,98 @@
       <div id="quick-ar-results" class="quick-ar-results" hidden aria-label="Hasil cepat nomor HP AR"></div>
     </section>
 
-    <!-- Petugas TPT & Helpdesk Hari Ini (Paling Atas) -->
+    <!-- Dashboard Penerimaan KPP Pontianak Timur (Paling Atas) -->
+    <section id="penerimaan-section" class="penerimaan-section" aria-labelledby="penerimaan-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="penerimaan-heading">Penerimaan KPP Pontianak Timur</h2>
+          <p class="section-desc">
+            <span id="penerimaan-date-title">s.d. 15 Desember 2026</span>
+            <span id="penerimaan-cloud-pill" class="cloud-pill" hidden>☁️ Cloud Sync</span>
+          </p>
+        </div>
+        <button type="button" id="edit-penerimaan-btn" class="btn btn-outline-dark">
+          <span aria-hidden="true">✏️</span> Update Penerimaan
+        </button>
+      </div>
+
+      <div class="penerimaan-layout">
+        <!-- Kolom Kiri: Hero Capaian & Benchmark -->
+        <article class="kpi-hero-card">
+          <div class="kpi-hero-top">
+            <span class="kpi-eyebrow">Capaian Realisasi</span>
+            <span id="kpi-status-chip" class="kpi-status-chip">On Track</span>
+          </div>
+
+          <div class="kpi-hero-value-wrap">
+            <strong id="kpi-capaian-pct" class="kpi-hero-value">84,22%</strong>
+            <span class="kpi-hero-sub">dari Target 2026</span>
+          </div>
+
+          <!-- Progress Bar dengan penanda Prognosa & 100% -->
+          <div class="kpi-progress-wrap">
+            <div class="kpi-progress-track" role="progressbar" id="kpi-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84.22" aria-label="Persentase capaian penerimaan">
+              <div id="kpi-progress-fill" class="kpi-progress-fill" style="inline-size: 84.22%;"></div>
+              <div id="kpi-prognosa-marker" class="kpi-progress-marker" style="inset-inline-start: 95.03%;" title="Target Prognosa"></div>
+            </div>
+            <div class="kpi-progress-legend">
+              <span>0%</span>
+              <span id="kpi-prognosa-legend" class="legend-prognosa">Prognosa 95,03%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <!-- Benchmark Kanwil & Nasional -->
+          <div class="kpi-benchmark-grid">
+            <div class="benchmark-card">
+              <span class="benchmark-label">Capaian Kanwil</span>
+              <strong id="kpi-kanwil-pct" class="benchmark-val">83,75%</strong>
+              <span id="kpi-kanwil-diff" class="benchmark-diff benchmark-diff--up">▲ +0,47% di atas Kanwil</span>
+            </div>
+            <div class="benchmark-card">
+              <span class="benchmark-label">Capaian Nasional</span>
+              <strong id="kpi-nasional-pct" class="benchmark-val">89,52%</strong>
+              <span id="kpi-nasional-diff" class="benchmark-diff benchmark-diff--down">▼ -5,30% dari Nasional</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kolom Kanan: 4 Kartu Angka Keuangan -->
+        <div class="kpi-metrics-grid">
+          <article class="kpi-metric-card">
+            <span class="kpi-metric-label">Target 2026</span>
+            <strong id="kpi-target-full" class="kpi-metric-amount">Rp 4.102.263.588.000</strong>
+          </article>
+
+          <article class="kpi-metric-card kpi-metric-card--highlight">
+            <span id="kpi-realisasi-label" class="kpi-metric-label">Realisasi s.d. 14 Desember 2026</span>
+            <strong id="kpi-realisasi-full" class="kpi-metric-amount">Rp 3.454.805.646.198</strong>
+          </article>
+
+          <article class="kpi-metric-card kpi-metric-card--warn">
+            <span id="kpi-prognosa-label" class="kpi-metric-label">Prognosa untuk mencapai 95,03%</span>
+            <strong id="kpi-prognosa-full" class="kpi-metric-amount kpi-amount--warn">-Rp 443.539.658.597</strong>
+          </article>
+
+          <article class="kpi-metric-card kpi-metric-card--danger">
+            <span class="kpi-metric-label">Kebutuhan untuk mencapai 100%</span>
+            <strong id="kpi-kebutuhan-full" class="kpi-metric-amount kpi-amount--danger">-Rp 647.457.941.802</strong>
+          </article>
+        </div>
+      </div>
+
+      <!-- Footer Sumber & Slogan -->
+      <div class="penerimaan-footer">
+        <span class="penerimaan-source">
+          <strong>Sumber:</strong> <span id="kpi-source-text">Coretax, 15 Desember 2026 Pukul 07.30</span>
+        </span>
+        <span id="kpi-slogan-ribbon" class="penerimaan-slogan">
+          PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang
+        </span>
+      </div>
+    </section>
+
+    <!-- Petugas TPT & Helpdesk Hari Ini -->
     <section id="piket-section" class="piket-section" aria-labelledby="piket-heading">
       <div class="section-header">
         <div>
@@ -170,7 +261,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        <strong>Monitoring Pelayanan 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
+        <strong>Monitoring KPP 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
       </p>
       <p class="footer-note">
         Halaman ini bersifat <em>noindex</em> dan tidak menyimpan data Wajib Pajak, NPWP, maupun kontak internal.
@@ -389,6 +480,62 @@
         </div>
       </section>
     </div>
+  </dialog>
+
+  <!-- Dialog Update Angka Penerimaan (Kalkulasi Otomatis Real-Time) -->
+  <dialog id="penerimaan-dialog" class="pin-dialog piket-dialog" aria-labelledby="penerimaan-dialog-title">
+    <form id="penerimaan-form" class="piket-shell" method="dialog">
+      <div class="piket-dialog-head">
+        <div>
+          <h2 id="penerimaan-dialog-title">Update Data Penerimaan</h2>
+          <p class="piket-dialog-sub">Masukkan angka Target &amp; Realisasi — persentase &amp; kekurangan dihitung otomatis.</p>
+        </div>
+        <button type="button" id="close-penerimaan-btn" class="btn-icon-close" aria-label="Tutup dialog">&times;</button>
+      </div>
+
+      <div class="penerimaan-form-grid">
+        <div class="penerimaan-field">
+          <label for="in-pen-target">Target 2026 (Rp)</label>
+          <input id="in-pen-target" type="number" step="1" min="0" required>
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-realisasi">Realisasi (Rp)</label>
+          <input id="in-pen-realisasi" type="number" step="1" min="0" required>
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-prognosa">Target Prognosa (%)</label>
+          <input id="in-pen-prognosa" type="number" step="0.01" min="0" max="200" required>
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-kanwil">Capaian Kanwil (%)</label>
+          <input id="in-pen-kanwil" type="number" step="0.01" min="0" max="200" required>
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-nasional">Capaian Nasional (%)</label>
+          <input id="in-pen-nasional" type="number" step="0.01" min="0" max="200" required>
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-date-title">Tanggal Judul (misal: 15 Desember 2026)</label>
+          <input id="in-pen-date-title" type="text" required>
+        </div>
+        <div class="penerimaan-field penerimaan-field--full">
+          <label for="in-pen-realisasi-label">Label Realisasi</label>
+          <input id="in-pen-realisasi-label" type="text" required>
+        </div>
+        <div class="penerimaan-field penerimaan-field--full">
+          <label for="in-pen-source">Sumber &amp; Waktu Cut-off</label>
+          <input id="in-pen-source" type="text" required>
+        </div>
+      </div>
+
+      <!-- Pratinjau Kalkulasi Otomatis -->
+      <div id="penerimaan-calc-preview" class="swap-summary-box" aria-live="polite"></div>
+
+      <div class="penerimaan-dialog-actions">
+        <button type="button" id="reset-penerimaan-btn" class="btn btn-outline-dark">Reset Default</button>
+        <button type="submit" class="btn btn-primary">Simpan &amp; Perbarui Dashboard</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Live region & Toast notifikasi (mendukung tombol Batalkan/Undo di top-layer) -->

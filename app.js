@@ -7,6 +7,7 @@
   const SESSION_UNLOCK_KEY = "pelayanan707_pin_unlocked";
   const TV_MODE_KEY = "pelayanan707_tv_mode";
   const MONTHLY_SCHEDULE_KEY = "pelayanan707_monthly_schedule";
+  const PENERIMAAN_LOCAL_KEY = "pelayanan707_penerimaan_local";
   const CLOUD_SESSION_KEY = "pelayanan707_sb_session";
 
   // Elemen DOM utama
@@ -55,6 +56,45 @@
     editDateLabel: document.getElementById("edit-date-label"),
     chipEditorGrid: document.getElementById("chip-editor-grid"),
     officerSuggestions: document.getElementById("officer-suggestions"),
+    penerimaanHeading: document.getElementById("penerimaan-heading"),
+    penerimaanDateTitle: document.getElementById("penerimaan-date-title"),
+    penerimaanCloudPill: document.getElementById("penerimaan-cloud-pill"),
+    editPenerimaanBtn: document.getElementById("edit-penerimaan-btn"),
+    penerimaanDialog: document.getElementById("penerimaan-dialog"),
+    penerimaanForm: document.getElementById("penerimaan-form"),
+    closePenerimaanBtn: document.getElementById("close-penerimaan-btn"),
+    resetPenerimaanBtn: document.getElementById("reset-penerimaan-btn"),
+    inPenTarget: document.getElementById("in-pen-target"),
+    inPenRealisasi: document.getElementById("in-pen-realisasi"),
+    inPenPrognosa: document.getElementById("in-pen-prognosa"),
+    inPenKanwil: document.getElementById("in-pen-kanwil"),
+    inPenNasional: document.getElementById("in-pen-nasional"),
+    inPenDateTitle: document.getElementById("in-pen-date-title"),
+    inPenRealisasiLabel: document.getElementById("in-pen-realisasi-label"),
+    inPenSource: document.getElementById("in-pen-source"),
+    penerimaanCalcPreview: document.getElementById("penerimaan-calc-preview"),
+    kpiStatusChip: document.getElementById("kpi-status-chip"),
+    kpiCapaianPct: document.getElementById("kpi-capaian-pct"),
+    kpiProgressbar: document.getElementById("kpi-progressbar"),
+    kpiProgressFill: document.getElementById("kpi-progress-fill"),
+    kpiPrognosaMarker: document.getElementById("kpi-prognosa-marker"),
+    kpiPrognosaLegend: document.getElementById("kpi-prognosa-legend"),
+    kpiKanwilPct: document.getElementById("kpi-kanwil-pct"),
+    kpiKanwilDiff: document.getElementById("kpi-kanwil-diff"),
+    kpiNasionalPct: document.getElementById("kpi-nasional-pct"),
+    kpiNasionalDiff: document.getElementById("kpi-nasional-diff"),
+    kpiTargetShort: document.getElementById("kpi-target-short"),
+    kpiTargetFull: document.getElementById("kpi-target-full"),
+    kpiRealisasiLabel: document.getElementById("kpi-realisasi-label"),
+    kpiRealisasiShort: document.getElementById("kpi-realisasi-short"),
+    kpiRealisasiFull: document.getElementById("kpi-realisasi-full"),
+    kpiPrognosaLabel: document.getElementById("kpi-prognosa-label"),
+    kpiPrognosaShort: document.getElementById("kpi-prognosa-short"),
+    kpiPrognosaFull: document.getElementById("kpi-prognosa-full"),
+    kpiKebutuhanShort: document.getElementById("kpi-kebutuhan-short"),
+    kpiKebutuhanFull: document.getElementById("kpi-kebutuhan-full"),
+    kpiSourceText: document.getElementById("kpi-source-text"),
+    kpiSloganRibbon: document.getElementById("kpi-slogan-ribbon"),
     menuGroups: document.getElementById("menu-groups"),
     menuEmpty: document.getElementById("menu-empty"),
     arFilters: document.getElementById("ar-filters"),
@@ -238,9 +278,10 @@
     const sb = config.supabase;
     if (!sb || !sb.url || !sb.publishableKey) return null;
     return {
-      url: String(sb.url).replace(/\/+$/, ""),
+      url: String(sb.url).replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, ""),
       key: String(sb.publishableKey).trim(),
-      table: sb.table || "piket_schedules"
+      table: sb.table || "piket_schedules",
+      penerimaanTable: sb.penerimaanTable || "penerimaan_kpp"
     };
   }
 
@@ -1354,6 +1395,272 @@
   }
 
   // ==========================================================================
+  // DASHBOARD PENERIMAAN KPP PONTIANAK TIMUR (KALKULASI OTOMATIS + CLOUD SYNC)
+  // ==========================================================================
+  const idIntFmt = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
+  const idDecFmt = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function formatRupiahFull(amount) {
+    const num = Math.round(Number(amount) || 0);
+    const sign = num < 0 ? "-" : "";
+    return `${sign}Rp ${idIntFmt.format(Math.abs(num))}`;
+  }
+
+  function formatRupiahShort(amount) {
+    const num = Number(amount) || 0;
+    const sign = num < 0 ? "-" : "";
+    const abs = Math.abs(num);
+    if (abs >= 1e12) return `${sign}Rp ${idDecFmt.format(abs / 1e12)} T`;
+    if (abs >= 1e9) return `${sign}Rp ${idDecFmt.format(abs / 1e9)} M`;
+    if (abs >= 1e6) return `${sign}Rp ${idDecFmt.format(abs / 1e6)} Jt`;
+    return `${sign}Rp ${idIntFmt.format(abs)}`;
+  }
+
+  function formatPct(val) {
+    return `${idDecFmt.format(Number(val) || 0)}%`;
+  }
+
+  function loadLocalPenerimaan() {
+    try {
+      const raw = localStorage.getItem(PENERIMAAN_LOCAL_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveLocalPenerimaan(data) {
+    try {
+      if (data) localStorage.setItem(PENERIMAAN_LOCAL_KEY, JSON.stringify(data));
+      else localStorage.removeItem(PENERIMAAN_LOCAL_KEY);
+    } catch (_) {
+      // Abaikan
+    }
+  }
+
+  function computePenerimaanMetrics(data) {
+    const target = Number(data.target) || 0;
+    const realisasi = Number(data.realisasi) || 0;
+    const prognosaPct = Number(data.prognosaPct) || 95.03;
+    const kanwilPct = Number(data.kanwilPct) || 0;
+    const nasionalPct = Number(data.nasionalPct) || 0;
+
+    const capaianPct = target > 0 ? (realisasi / target) * 100 : 0;
+    const prognosaDiff = realisasi - target * (prognosaPct / 100);
+    const kebutuhan100 = realisasi - target;
+    const kanwilDiff = capaianPct - kanwilPct;
+    const nasionalDiff = capaianPct - nasionalPct;
+
+    return {
+      target,
+      realisasi,
+      prognosaPct,
+      kanwilPct,
+      nasionalPct,
+      capaianPct,
+      prognosaDiff,
+      kebutuhan100,
+      kanwilDiff,
+      nasionalDiff
+    };
+  }
+
+  function renderPenerimaanView(data) {
+    if (!data || !el.kpiCapaianPct) return;
+    const m = computePenerimaanMetrics(data);
+
+    el.penerimaanHeading.textContent = data.title || "Penerimaan KPP Pontianak Timur";
+    el.penerimaanDateTitle.textContent = `s.d. ${data.dateTitle || ""}`;
+    el.kpiCapaianPct.textContent = formatPct(m.capaianPct);
+
+    if (m.capaianPct >= 100) el.kpiStatusChip.textContent = "Tercapai 100% 🎉";
+    else if (m.capaianPct >= m.prognosaPct) el.kpiStatusChip.textContent = "Capai Prognosa";
+    else if (m.capaianPct >= m.kanwilPct) el.kpiStatusChip.textContent = "Di Atas Kanwil";
+    else el.kpiStatusChip.textContent = "Kejar Target";
+
+    const clampedPct = Math.max(0, Math.min(100, m.capaianPct));
+    const clampedProg = Math.max(0, Math.min(100, m.prognosaPct));
+    el.kpiProgressbar.setAttribute("aria-valuenow", clampedPct.toFixed(2));
+    el.kpiProgressFill.style.inlineSize = `${clampedPct.toFixed(2)}%`;
+    el.kpiPrognosaMarker.style.insetInlineStart = `${clampedProg.toFixed(2)}%`;
+    el.kpiPrognosaLegend.textContent = `Prognosa ${formatPct(m.prognosaPct)}`;
+
+    el.kpiKanwilPct.textContent = formatPct(m.kanwilPct);
+    const kUp = m.kanwilDiff >= 0;
+    el.kpiKanwilDiff.className = `benchmark-diff ${kUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
+    el.kpiKanwilDiff.textContent = `${kUp ? "▲ +" : "▼ "}${idDecFmt.format(m.kanwilDiff)}% ${kUp ? "di atas" : "dari"} Kanwil`;
+
+    el.kpiNasionalPct.textContent = formatPct(m.nasionalPct);
+    const nUp = m.nasionalDiff >= 0;
+    el.kpiNasionalDiff.className = `benchmark-diff ${nUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
+    el.kpiNasionalDiff.textContent = `${nUp ? "▲ +" : "▼ "}${idDecFmt.format(m.nasionalDiff)}% ${nUp ? "di atas" : "dari"} Nasional`;
+
+    el.kpiTargetFull.textContent = formatRupiahFull(m.target);
+
+    el.kpiRealisasiLabel.textContent = data.realisasiLabel || "Realisasi";
+    el.kpiRealisasiFull.textContent = formatRupiahFull(m.realisasi);
+
+    el.kpiPrognosaLabel.textContent = `Prognosa untuk mencapai ${formatPct(m.prognosaPct)}`;
+    el.kpiPrognosaFull.textContent = formatRupiahFull(m.prognosaDiff);
+
+    el.kpiKebutuhanFull.textContent = formatRupiahFull(m.kebutuhan100);
+
+    el.kpiSourceText.textContent = data.sourceText || "";
+    el.kpiSloganRibbon.textContent = data.slogan || "";
+  }
+
+  async function fetchCloudPenerimaan() {
+    const sb = getSupabaseConfig();
+    if (!sb) return null;
+    const token = await getValidAccessToken();
+    const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?id=eq.latest&limit=1`;
+    const res = await fetch(url, {
+      headers: buildSupabaseHeaders(token),
+      cache: "no-store"
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    const row = Array.isArray(rows) ? rows[0] : null;
+    if (!row) return null;
+    return {
+      title: row.title,
+      dateTitle: row.date_title,
+      target: Number(row.target),
+      realisasi: Number(row.realisasi),
+      realisasiLabel: row.realisasi_label,
+      prognosaPct: Number(row.prognosa_pct),
+      nasionalPct: Number(row.nasional_pct),
+      kanwilPct: Number(row.kanwil_pct),
+      sourceText: row.source_text,
+      slogan: row.slogan
+    };
+  }
+
+  async function syncPenerimaanToCloud(data) {
+    const sb = getSupabaseConfig();
+    if (!sb) return { mode: "local" };
+    const token = await getValidAccessToken();
+    if (!token) return { mode: "unauthenticated" };
+
+    const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?on_conflict=id`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        ...buildSupabaseHeaders(token),
+        Prefer: "resolution=merge-duplicates,return=minimal"
+      },
+      body: JSON.stringify([{
+        id: "latest",
+        title: data.title,
+        date_title: data.dateTitle,
+        target: data.target,
+        realisasi: data.realisasi,
+        realisasi_label: data.realisasiLabel,
+        prognosa_pct: data.prognosaPct,
+        nasional_pct: data.nasionalPct,
+        kanwil_pct: data.kanwilPct,
+        source_text: data.sourceText,
+        slogan: data.slogan
+      }])
+    });
+
+    if (!res.ok) return { mode: "error" };
+    return { mode: "synced" };
+  }
+
+  async function initPenerimaanDashboard() {
+    const fallback = config.penerimaan;
+    if (!fallback || !el.penerimaanDialog) return;
+
+    const current = { ...fallback, ...(loadLocalPenerimaan() || {}) };
+    renderPenerimaanView(current);
+
+    // Tarik data terbaru dari Supabase Cloud di latar belakang
+    if (getSupabaseConfig()) {
+      try {
+        const cloudData = await fetchCloudPenerimaan();
+        if (cloudData) {
+          saveLocalPenerimaan(cloudData);
+          if (el.penerimaanCloudPill) el.penerimaanCloudPill.hidden = false;
+          renderPenerimaanView(cloudData);
+        }
+      } catch (_) {
+        // Offline / tabel belum dibuat: tetap pakai cache lokal / config.js
+      }
+    }
+
+    function updateCalcPreview() {
+      const draft = {
+        target: Number(el.inPenTarget.value) || 0,
+        realisasi: Number(el.inPenRealisasi.value) || 0,
+        prognosaPct: Number(el.inPenPrognosa.value) || 95.03,
+        kanwilPct: Number(el.inPenKanwil.value) || 0,
+        nasionalPct: Number(el.inPenNasional.value) || 0
+      };
+      const m = computePenerimaanMetrics(draft);
+      el.penerimaanCalcPreview.textContent =
+        `Capaian: ${formatPct(m.capaianPct)} • Prognosa ${formatPct(m.prognosaPct)}: ${formatRupiahShort(m.prognosaDiff)} • Kebutuhan 100%: ${formatRupiahShort(m.kebutuhan100)}`;
+    }
+
+    [el.inPenTarget, el.inPenRealisasi, el.inPenPrognosa, el.inPenKanwil, el.inPenNasional].forEach((inp) => {
+      inp.addEventListener("input", updateCalcPreview);
+    });
+
+    el.editPenerimaanBtn.addEventListener("click", () => {
+      const latest = { ...fallback, ...(loadLocalPenerimaan() || {}) };
+      el.inPenTarget.value = latest.target;
+      el.inPenRealisasi.value = latest.realisasi;
+      el.inPenPrognosa.value = latest.prognosaPct;
+      el.inPenKanwil.value = latest.kanwilPct;
+      el.inPenNasional.value = latest.nasionalPct;
+      el.inPenDateTitle.value = latest.dateTitle;
+      el.inPenRealisasiLabel.value = latest.realisasiLabel;
+      el.inPenSource.value = latest.sourceText;
+      updateCalcPreview();
+      el.penerimaanDialog.showModal();
+    });
+
+    el.closePenerimaanBtn.addEventListener("click", () => el.penerimaanDialog.close());
+
+    el.penerimaanForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const updated = {
+        title: fallback.title,
+        dateTitle: el.inPenDateTitle.value.trim() || fallback.dateTitle,
+        target: Number(el.inPenTarget.value) || 0,
+        realisasi: Number(el.inPenRealisasi.value) || 0,
+        realisasiLabel: el.inPenRealisasiLabel.value.trim() || fallback.realisasiLabel,
+        prognosaPct: Number(el.inPenPrognosa.value) || 95.03,
+        kanwilPct: Number(el.inPenKanwil.value) || 0,
+        nasionalPct: Number(el.inPenNasional.value) || 0,
+        sourceText: el.inPenSource.value.trim() || fallback.sourceText,
+        slogan: fallback.slogan
+      };
+
+      saveLocalPenerimaan(updated);
+      renderPenerimaanView(updated);
+      el.penerimaanDialog.close();
+
+      const res = await syncPenerimaanToCloud(updated);
+      if (res.mode === "synced") {
+        if (el.penerimaanCloudPill) el.penerimaanCloudPill.hidden = false;
+        showToast("Data penerimaan diperbarui (☁️ Tersinkron ke semua HP & PC).");
+      } else if (res.mode === "unauthenticated") {
+        showToast("Data penerimaan tersimpan lokal. Login Koordinator di Kelola Jadwal untuk sync cloud.");
+      } else {
+        showToast("Data penerimaan berhasil diperbarui.");
+      }
+    });
+
+    el.resetPenerimaanBtn.addEventListener("click", () => {
+      saveLocalPenerimaan(null);
+      renderPenerimaanView(fallback);
+      el.penerimaanDialog.close();
+      showToast("Data penerimaan dikembalikan ke default.");
+    });
+  }
+
+  // ==========================================================================
   // RENDER MENU TERKELOMPOK
   // ==========================================================================
   function createSvgArrow() {
@@ -1903,6 +2210,7 @@
   initTvMode();
   renderPiketHariIni();
   initPiketEditor();
+  initPenerimaanDashboard();
   renderMenus();
   renderArFilters();
   renderArDirectory();

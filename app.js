@@ -69,6 +69,8 @@
     inPenPrognosa: document.getElementById("in-pen-prognosa"),
     inPenKanwil: document.getElementById("in-pen-kanwil"),
     inPenNasional: document.getElementById("in-pen-nasional"),
+    inPenRankKanwil: document.getElementById("in-pen-rank-kanwil"),
+    inPenRankNasional: document.getElementById("in-pen-rank-nasional"),
     inPenDateTitle: document.getElementById("in-pen-date-title"),
     inPenRealisasiLabel: document.getElementById("in-pen-realisasi-label"),
     inPenSource: document.getElementById("in-pen-source"),
@@ -81,8 +83,10 @@
     kpiPrognosaLegend: document.getElementById("kpi-prognosa-legend"),
     kpiKanwilPct: document.getElementById("kpi-kanwil-pct"),
     kpiKanwilDiff: document.getElementById("kpi-kanwil-diff"),
+    kpiRankKanwil: document.getElementById("kpi-rank-kanwil"),
     kpiNasionalPct: document.getElementById("kpi-nasional-pct"),
     kpiNasionalDiff: document.getElementById("kpi-nasional-diff"),
+    kpiRankNasional: document.getElementById("kpi-rank-nasional"),
     kpiTargetShort: document.getElementById("kpi-target-short"),
     kpiTargetFull: document.getElementById("kpi-target-full"),
     kpiRealisasiLabel: document.getElementById("kpi-realisasi-label"),
@@ -1490,10 +1494,22 @@
     el.kpiKanwilDiff.className = `benchmark-diff ${kUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
     el.kpiKanwilDiff.textContent = `${kUp ? "▲ +" : "▼ "}${idDecFmt.format(m.kanwilDiff)}% ${kUp ? "di atas" : "dari"} Kanwil`;
 
+    const rkKanwil = String(data.rankingKanwil || "").trim();
+    if (el.kpiRankKanwil) {
+      el.kpiRankKanwil.hidden = !rkKanwil;
+      if (rkKanwil) el.kpiRankKanwil.textContent = `🏅 ${rkKanwil}`;
+    }
+
     el.kpiNasionalPct.textContent = formatPct(m.nasionalPct);
     const nUp = m.nasionalDiff >= 0;
     el.kpiNasionalDiff.className = `benchmark-diff ${nUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
     el.kpiNasionalDiff.textContent = `${nUp ? "▲ +" : "▼ "}${idDecFmt.format(m.nasionalDiff)}% ${nUp ? "di atas" : "dari"} Nasional`;
+
+    const rkNasional = String(data.rankingNasional || "").trim();
+    if (el.kpiRankNasional) {
+      el.kpiRankNasional.hidden = !rkNasional;
+      if (rkNasional) el.kpiRankNasional.textContent = `🏅 ${rkNasional}`;
+    }
 
     el.kpiTargetFull.textContent = formatRupiahFull(m.target);
 
@@ -1531,6 +1547,8 @@
       prognosaPct: Number(row.prognosa_pct),
       nasionalPct: Number(row.nasional_pct),
       kanwilPct: Number(row.kanwil_pct),
+      rankingKanwil: row.ranking_kanwil || "",
+      rankingNasional: row.ranking_nasional || "",
       sourceText: row.source_text,
       slogan: row.slogan
     };
@@ -1540,7 +1558,6 @@
     const sb = getSupabaseConfig();
     if (!sb) return { mode: "local" };
     const token = await getValidAccessToken();
-    if (!token) return { mode: "unauthenticated" };
 
     const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?on_conflict=id`;
     const res = await fetch(url, {
@@ -1559,6 +1576,8 @@
         prognosa_pct: data.prognosaPct,
         nasional_pct: data.nasionalPct,
         kanwil_pct: data.kanwilPct,
+        ranking_kanwil: data.rankingKanwil || "",
+        ranking_nasional: data.rankingNasional || "",
         source_text: data.sourceText,
         slogan: data.slogan
       }])
@@ -1613,6 +1632,8 @@
       el.inPenPrognosa.value = latest.prognosaPct;
       el.inPenKanwil.value = latest.kanwilPct;
       el.inPenNasional.value = latest.nasionalPct;
+      if (el.inPenRankKanwil) el.inPenRankKanwil.value = latest.rankingKanwil || "";
+      if (el.inPenRankNasional) el.inPenRankNasional.value = latest.rankingNasional || "";
       el.inPenDateTitle.value = latest.dateTitle;
       el.inPenRealisasiLabel.value = latest.realisasiLabel;
       el.inPenSource.value = latest.sourceText;
@@ -1633,6 +1654,8 @@
         prognosaPct: Number(el.inPenPrognosa.value) || 95.03,
         kanwilPct: Number(el.inPenKanwil.value) || 0,
         nasionalPct: Number(el.inPenNasional.value) || 0,
+        rankingKanwil: el.inPenRankKanwil ? el.inPenRankKanwil.value.trim() : "",
+        rankingNasional: el.inPenRankNasional ? el.inPenRankNasional.value.trim() : "",
         sourceText: el.inPenSource.value.trim() || fallback.sourceText,
         slogan: fallback.slogan
       };

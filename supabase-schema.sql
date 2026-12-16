@@ -114,6 +114,8 @@ create table if not exists public.penerimaan_kpp (
   prognosa_pct numeric not null default 95.03,
   nasional_pct numeric not null default 0,
   kanwil_pct numeric not null default 0,
+  ranking_kanwil text not null default '',
+  ranking_nasional text not null default '',
   source_text text not null default '',
   slogan text not null default 'PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang',
   updated_at timestamptz not null default now()
@@ -125,8 +127,7 @@ before update on public.penerimaan_kpp
 for each row
 execute function public.set_piket_updated_at();
 
-grant select on table public.penerimaan_kpp to anon, authenticated;
-grant insert, update on table public.penerimaan_kpp to authenticated;
+grant select, insert, update on table public.penerimaan_kpp to anon, authenticated;
 
 alter table public.penerimaan_kpp enable row level security;
 
@@ -138,17 +139,19 @@ to anon, authenticated
 using (true);
 
 drop policy if exists "penerimaan_insert_authenticated" on public.penerimaan_kpp;
-create policy "penerimaan_insert_authenticated"
+drop policy if exists "penerimaan_insert_all" on public.penerimaan_kpp;
+create policy "penerimaan_insert_all"
 on public.penerimaan_kpp
 for insert
-to authenticated
+to anon, authenticated
 with check (true);
 
 drop policy if exists "penerimaan_update_authenticated" on public.penerimaan_kpp;
-create policy "penerimaan_update_authenticated"
+drop policy if exists "penerimaan_update_all" on public.penerimaan_kpp;
+create policy "penerimaan_update_all"
 on public.penerimaan_kpp
 for update
-to authenticated
+to anon, authenticated
 using (true)
 with check (true);
 

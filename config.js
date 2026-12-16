@@ -52,6 +52,8 @@ window.PORTAL_CONFIG = {
     prognosaPct: 95.03,
     nasionalPct: 89.52,
     kanwilPct: 83.75,
+    rankingKanwil: "",
+    rankingNasional: "",
     sourceText: "Coretax, 15 Desember 2026 Pukul 07.30",
     slogan: "PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang"
   },

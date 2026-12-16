@@ -15,7 +15,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
@@ -118,12 +118,18 @@
           <!-- Benchmark Kanwil & Nasional -->
           <div class="kpi-benchmark-grid">
             <div class="benchmark-card">
-              <span class="benchmark-label">Capaian Kanwil</span>
+              <div class="benchmark-head">
+                <span class="benchmark-label">Capaian Kanwil</span>
+                <span id="kpi-rank-kanwil" class="benchmark-rank" hidden></span>
+              </div>
               <strong id="kpi-kanwil-pct" class="benchmark-val">83,75%</strong>
               <span id="kpi-kanwil-diff" class="benchmark-diff benchmark-diff--up">▲ +0,47% di atas Kanwil</span>
             </div>
             <div class="benchmark-card">
-              <span class="benchmark-label">Capaian Nasional</span>
+              <div class="benchmark-head">
+                <span class="benchmark-label">Capaian Nasional</span>
+                <span id="kpi-rank-nasional" class="benchmark-rank" hidden></span>
+              </div>
               <strong id="kpi-nasional-pct" class="benchmark-val">89,52%</strong>
               <span id="kpi-nasional-diff" class="benchmark-diff benchmark-diff--down">▼ -5,30% dari Nasional</span>
             </div>
@@ -526,6 +532,14 @@
         <div class="penerimaan-field">
           <label for="in-pen-nasional">Capaian Nasional (%)</label>
           <input id="in-pen-nasional" type="number" step="0.01" min="0" max="200" required>
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-rank-kanwil">Ranking Kanwil</label>
+          <input id="in-pen-rank-kanwil" type="text" placeholder="Contoh: #3 atau 3 / 12 KPP">
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-rank-nasional">Ranking Nasional</label>
+          <input id="in-pen-rank-nasional" type="text" placeholder="Contoh: #45 atau 45 / 352 KPP">
         </div>
         <div class="penerimaan-field">
           <label for="in-pen-date-title">Tanggal Judul (misal: 15 Desember 2026)</label>

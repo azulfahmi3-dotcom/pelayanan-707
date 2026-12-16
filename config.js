@@ -130,7 +130,7 @@ window.PORTAL_CONFIG = {
       description: "Rekap pendaftaran NPWP baru, aktivasi, dan pengukuhan PKP.",
       actionLabel: "Buka Rekap",
       platform: "Excel Online",
-      url: "https://kemenkeu.sharepoint.com/:x:/r/sites/PontimEnsiklopedia/Shared%20Documents/Share%20Doc%20224/Seksi%20Pelayanan/Surat%20Masuk%20Jatuh%20Tempo%202025.xlsx?d=w617b379c6340457280178a76a1d55bbd&csf=1&web=1&e=kKvdOw",
+      url: "https://kemenkeu.sharepoint.com/:x:/s/PontimEnsiklopedia/EWninosoZX5MmpFfhV4Z1oIB4yzYwmQt-EMA_5GEuInucw?e=aQ2MJV",
       keywords: ["pkp", "npwp", "pendaftaran", "aktivasi", "pengukuhan"]
     },
     {

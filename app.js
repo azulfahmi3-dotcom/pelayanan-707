@@ -1492,7 +1492,7 @@
     el.kpiKanwilPct.textContent = formatPct(m.kanwilPct);
     const kUp = m.kanwilDiff >= 0;
     el.kpiKanwilDiff.className = `benchmark-diff ${kUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
-    el.kpiKanwilDiff.textContent = `${kUp ? "▲ +" : "▼ "}${idDecFmt.format(m.kanwilDiff)}% ${kUp ? "di atas" : "dari"} Kanwil`;
+    el.kpiKanwilDiff.textContent = `${kUp ? "▲ +" : "▼ "}${idDecFmt.format(m.kanwilDiff)}% ${kUp ? "di atas" : "di bawah"} Kanwil`;
 
     const rkKanwil = String(data.rankingKanwil || "").trim();
     if (el.kpiRankKanwil) {
@@ -1503,7 +1503,7 @@
     el.kpiNasionalPct.textContent = formatPct(m.nasionalPct);
     const nUp = m.nasionalDiff >= 0;
     el.kpiNasionalDiff.className = `benchmark-diff ${nUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
-    el.kpiNasionalDiff.textContent = `${nUp ? "▲ +" : "▼ "}${idDecFmt.format(m.nasionalDiff)}% ${nUp ? "di atas" : "dari"} Nasional`;
+    el.kpiNasionalDiff.textContent = `${nUp ? "▲ +" : "▼ "}${idDecFmt.format(m.nasionalDiff)}% ${nUp ? "di atas" : "di bawah"} Nasional`;
 
     const rkNasional = String(data.rankingNasional || "").trim();
     if (el.kpiRankNasional) {
@@ -1516,7 +1516,7 @@
     el.kpiRealisasiLabel.textContent = data.realisasiLabel || "Realisasi";
     el.kpiRealisasiFull.textContent = formatRupiahFull(m.realisasi);
 
-    el.kpiPrognosaLabel.textContent = `Prognosa untuk mencapai ${formatPct(m.prognosaPct)}`;
+    el.kpiPrognosaLabel.textContent = `Kebutuhan untuk mencapai Prognosa ${formatPct(m.prognosaPct)}`;
     el.kpiPrognosaFull.textContent = formatRupiahFull(m.prognosaDiff);
 
     el.kpiKebutuhanFull.textContent = formatRupiahFull(m.kebutuhan100);

@@ -1717,8 +1717,13 @@ body.tv-mode .container {
 }
 
 body.tv-mode .site-header {
-  padding-block: 1.5rem;
+  padding-block: 0.95rem;
   background: var(--navy-900);
+}
+
+body.tv-mode .main-content {
+  padding-block: 1rem 2.5rem;
+  gap: 3rem;
 }
 
 body.tv-mode .brand-text h1 {
@@ -2194,6 +2199,16 @@ body.tv-mode .benchmark-rank {
 /* Mode TV untuk Dashboard Penerimaan */
 body.tv-mode #edit-penerimaan-btn {
   display: none;
+}
+
+@media (min-width: 960px) {
+  body.tv-mode .penerimaan-section {
+    min-block-size: calc(100dvh - 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block-end: 1rem;
+  }
 }
 
 body.tv-mode .kpi-hero-card {

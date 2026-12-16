@@ -1707,6 +1707,13 @@ body {
    - Menyembunyikan pencarian, FAQ, dan footer agar fokus di layar monitor.
    - Menonjolkan jam & tanggal berjalan.
    ============================================================================ */
+:root:has(body.tv-mode) {
+  background-color: var(--navy-950);
+  color-scheme: dark;
+  scrollbar-color: #1d447b #071528;
+  scrollbar-width: thin;
+}
+
 body.tv-mode {
   background-color: var(--navy-950);
   color: #ffffff;

@@ -1705,8 +1705,9 @@
     const current = { ...fallback, ...(loadLocalPenerimaan() || {}) };
     renderPenerimaanView(current);
 
-    // Tarik data terbaru dari Supabase Cloud di latar belakang
-    if (getSupabaseConfig()) {
+    // Tarik data terbaru dari Supabase Cloud saat buka, setiap 20 detik, dan saat tab aktif kembali
+    async function refreshCloudPenerimaan() {
+      if (!getSupabaseConfig()) return;
       try {
         const cloudData = await fetchCloudPenerimaan();
         if (cloudData) {
@@ -1717,6 +1718,25 @@
       } catch (_) {
         // Offline / tabel belum dibuat: tetap pakai cache lokal / config.js
       }
+    }
+
+    if (getSupabaseConfig()) {
+      await refreshCloudPenerimaan();
+      setInterval(() => {
+        if (!document.hidden && !el.penerimaanDialog.open) {
+          refreshCloudPenerimaan();
+        }
+      }, 20000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && !el.penerimaanDialog.open) {
+          refreshCloudPenerimaan();
+        }
+      });
+      window.addEventListener("focus", () => {
+        if (!el.penerimaanDialog.open) {
+          refreshCloudPenerimaan();
+        }
+      });
     }
 
     function updateCalcPreview() {

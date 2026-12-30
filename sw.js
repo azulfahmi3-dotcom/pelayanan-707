@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelayanan-707-v18";
+const CACHE_NAME = "pelayanan-707-v19";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -30,20 +30,29 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Strategi Network-First untuk config.js agar pembaruan link M365 cepat masuk,
-// dan Stale-While-Revalidate untuk aset statis lain agar buka di bawah 1 detik.
+// Strategi Network-First untuk HTML, JS, dan CSS agar pembaruan kode & data
+// langsung masuk pada kunjungan pertama (dengan fallback cache saat offline).
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith("/config.js")) {
+  const isCoreAsset =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css");
+
+  if (isCoreAsset) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(event.request))

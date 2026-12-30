@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelayanan-707-v13";
+const CACHE_NAME = "pelayanan-707-v14";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

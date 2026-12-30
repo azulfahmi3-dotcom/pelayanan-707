@@ -1729,7 +1729,7 @@ body.tv-mode .site-header {
 }
 
 body.tv-mode .main-content {
-  padding-block: 1rem 2.5rem;
+  padding-block: 0 2.5rem;
   gap: 3rem;
 }
 
@@ -2320,11 +2320,11 @@ body.tv-mode #edit-penerimaan-btn {
 
 @media (min-width: 960px) {
   body.tv-mode .penerimaan-section {
-    min-block-size: calc(100dvh - 110px);
+    min-block-size: calc(100dvh - 108px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block-end: 1rem;
+    padding-block: 1rem;
   }
 }
 

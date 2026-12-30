@@ -1561,19 +1561,35 @@
     const sb = getSupabaseConfig();
     if (!sb) return null;
     const token = await getValidAccessToken();
-    const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?id=eq.latest&limit=1`;
+    const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?id=in.(latest,growth_latest)&limit=2`;
     const res = await fetch(url, {
       headers: buildSupabaseHeaders(token),
       cache: "no-store"
     });
     if (!res.ok) return null;
     const rows = await res.json();
-    const row = Array.isArray(rows) ? rows[0] : null;
+    if (!Array.isArray(rows) || rows.length === 0) return null;
+
+    const row = rows.find((r) => r.id === "latest");
     if (!row) return null;
+
+    let cloudGrowthMeta = null;
+    const growthRow = rows.find((r) => r.id === "growth_latest");
+    if (growthRow && typeof growthRow.source_text === "string" && growthRow.source_text.trim().startsWith("{")) {
+      try {
+        cloudGrowthMeta = JSON.parse(growthRow.source_text);
+      } catch (_) {
+        cloudGrowthMeta = null;
+      }
+    }
+
     const localCache = loadLocalPenerimaan() || {};
     const fallbackPen = config.penerimaan || {};
-    const pickNum = (cloudVal, key) => {
-      if (cloudVal !== undefined && cloudVal !== null) return Number(cloudVal);
+    const pickNum = (cloudColVal, key) => {
+      if (cloudColVal !== undefined && cloudColVal !== null) return Number(cloudColVal);
+      if (cloudGrowthMeta && cloudGrowthMeta[key] !== undefined && cloudGrowthMeta[key] !== null) {
+        return Number(cloudGrowthMeta[key]);
+      }
       if (localCache[key] !== undefined && localCache[key] !== null) return Number(localCache[key]);
       return Number(fallbackPen[key]) || 0;
     };
@@ -1605,6 +1621,15 @@
     if (!sb) return { mode: "local" };
     const token = await getValidAccessToken();
 
+    const growthValues = {
+      growthBrutoKpp: Number(data.growthBrutoKpp) || 0,
+      growthNetoKpp: Number(data.growthNetoKpp) || 0,
+      growthBrutoKanwil: Number(data.growthBrutoKanwil) || 0,
+      growthNetoKanwil: Number(data.growthNetoKanwil) || 0,
+      growthBrutoNasional: Number(data.growthBrutoNasional) || 0,
+      growthNetoNasional: Number(data.growthNetoNasional) || 0
+    };
+
     const baseRow = {
       id: "latest",
       title: data.title,
@@ -1623,12 +1648,12 @@
 
     const fullRow = {
       ...baseRow,
-      growth_bruto_kpp: Number(data.growthBrutoKpp) || 0,
-      growth_neto_kpp: Number(data.growthNetoKpp) || 0,
-      growth_bruto_kanwil: Number(data.growthBrutoKanwil) || 0,
-      growth_neto_kanwil: Number(data.growthNetoKanwil) || 0,
-      growth_bruto_nasional: Number(data.growthBrutoNasional) || 0,
-      growth_neto_nasional: Number(data.growthNetoNasional) || 0
+      growth_bruto_kpp: growthValues.growthBrutoKpp,
+      growth_neto_kpp: growthValues.growthNetoKpp,
+      growth_bruto_kanwil: growthValues.growthBrutoKanwil,
+      growth_neto_kanwil: growthValues.growthNetoKanwil,
+      growth_bruto_nasional: growthValues.growthBrutoNasional,
+      growth_neto_nasional: growthValues.growthNetoNasional
     };
 
     const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?on_conflict=id`;
@@ -1637,6 +1662,7 @@
       Prefer: "resolution=merge-duplicates,return=minimal"
     };
 
+    // 1. Coba simpan ke 6 kolom growth resmi pada baris 'latest'
     const res = await fetch(url, {
       method: "POST",
       headers,
@@ -1645,13 +1671,30 @@
 
     if (res.ok) return { mode: "synced" };
 
-    // Fallback aman bila 6 kolom growth belum ditambahkan di tabel Supabase
+    // 2. Fallback Cloud Sync penuh: simpan baris 'latest' + baris 'growth_latest' agar
+    //    semua 6 angka Growth tetap tersinkron ke seluruh HP/PC/TV tanpa perlu migrasi SQL dulu.
+    const growthRow = {
+      id: "growth_latest",
+      title: "Growth Metadata",
+      date_title: data.dateTitle,
+      target: 0,
+      realisasi: 0,
+      realisasi_label: "Growth",
+      prognosa_pct: 0,
+      nasional_pct: 0,
+      kanwil_pct: 0,
+      ranking_kanwil: "",
+      ranking_nasional: "",
+      source_text: JSON.stringify(growthValues),
+      slogan: ""
+    };
+
     const fallbackRes = await fetch(url, {
       method: "POST",
       headers,
-      body: JSON.stringify([baseRow])
+      body: JSON.stringify([baseRow, growthRow])
     });
-    if (fallbackRes.ok) return { mode: "partial_schema" };
+    if (fallbackRes.ok) return { mode: "synced" };
     return { mode: "error" };
   }
 

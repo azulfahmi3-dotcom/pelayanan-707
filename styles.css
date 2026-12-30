@@ -1892,10 +1892,10 @@ body.tv-mode .piket-role-list {
   align-items: center;
 }
 
-@container hero (inline-size >= 420px) {
+@container hero (inline-size >= 390px) {
   .kpi-hero-main {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
-    gap: 1.05rem;
+    grid-template-columns: auto minmax(180px, 1fr);
+    gap: 1.15rem;
   }
 }
 
@@ -1906,60 +1906,62 @@ body.tv-mode .piket-role-list {
 }
 
 .kpi-hero-value {
-  font-size: clamp(2.4rem, 5.2vw, 3.5rem);
+  font-size: clamp(2.35rem, 4.4vw, 3.25rem);
   line-height: 1.02;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: var(--gold-400);
   letter-spacing: -0.025em;
+  white-space: nowrap;
 }
 
 .kpi-hero-sub {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.78);
 }
 
 .kpp-growth-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-inline-size: 0;
 }
 
 .growth-box {
-  background: rgba(7, 21, 40, 0.42);
+  background: rgba(7, 21, 40, 0.44);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
-  padding: 0.6rem 0.72rem;
+  padding: 0.52rem 0.85rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.65rem;
   min-inline-size: 0;
 }
 
 .growth-box--up {
-  border-color: rgba(52, 211, 153, 0.32);
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(7, 21, 40, 0.45) 100%);
+  border-color: rgba(52, 211, 153, 0.34);
+  background: linear-gradient(90deg, rgba(7, 21, 40, 0.48) 0%, rgba(16, 185, 129, 0.15) 100%);
 }
 
 .growth-box--down {
-  border-color: rgba(248, 113, 113, 0.35);
-  background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, rgba(7, 21, 40, 0.45) 100%);
+  border-color: rgba(248, 113, 113, 0.38);
+  background: linear-gradient(90deg, rgba(7, 21, 40, 0.48) 0%, rgba(239, 68, 68, 0.16) 100%);
 }
 
 .growth-box-label {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.74);
-  white-space: nowrap;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .growth-box-val {
-  font-size: clamp(0.98rem, 1.45vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.15;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -2084,32 +2086,31 @@ body.tv-mode .benchmark-rank {
 }
 
 .benchmark-growth-row {
-  margin-block-start: 0.35rem;
-  padding-block-start: 0.55rem;
+  margin-block-start: 0.4rem;
+  padding-block-start: 0.5rem;
   border-block-start: 1px solid rgba(255, 255, 255, 0.13);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .bg-metric {
-  background: rgba(7, 21, 40, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 7px;
-  padding: 0.36rem 0.5rem;
+  background: rgba(7, 21, 40, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.38rem 0.65rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
   min-inline-size: 0;
 }
 
 .bg-label {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.68);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .bg-val {
@@ -2334,15 +2335,31 @@ body.tv-mode .kpi-hero-card {
 }
 
 body.tv-mode .kpi-hero-value {
-  font-size: clamp(2.8rem, 4.4vw, 4.1rem);
+  font-size: clamp(2.85rem, 4.2vw, 3.95rem);
+}
+
+body.tv-mode .growth-box {
+  padding: 0.62rem 0.95rem;
+}
+
+body.tv-mode .growth-box-label {
+  font-size: 0.86rem;
 }
 
 body.tv-mode .growth-box-val {
-  font-size: clamp(1.08rem, 1.55vw, 1.38rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
 }
 
 body.tv-mode .benchmark-val {
   font-size: 1.65rem;
+}
+
+body.tv-mode .bg-metric {
+  padding: 0.44rem 0.75rem;
+}
+
+body.tv-mode .bg-label {
+  font-size: 0.82rem;
 }
 
 body.tv-mode .bg-val {

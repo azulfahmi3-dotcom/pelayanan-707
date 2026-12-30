@@ -15,7 +15,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
@@ -97,35 +97,72 @@
             <span id="kpi-status-chip" class="kpi-status-chip">On Track</span>
           </div>
 
-          <div class="kpi-hero-value-wrap">
-            <strong id="kpi-capaian-pct" class="kpi-hero-value">84,22%</strong>
-            <span class="kpi-hero-sub">dari Target 2026</span>
+          <div class="kpi-hero-main">
+            <div class="kpi-hero-value-wrap">
+              <strong id="kpi-capaian-pct" class="kpi-hero-value">84,22%</strong>
+              <span class="kpi-hero-sub">dari Target 2026</span>
+            </div>
+
+            <div class="kpp-growth-panel" aria-label="Pertumbuhan penerimaan KPP">
+              <div id="kpi-kpp-bruto-box" class="growth-box growth-box--up">
+                <span class="growth-box-label">Growth Bruto</span>
+                <strong id="kpi-kpp-bruto" class="growth-box-val val-up">▲ +12,45%</strong>
+              </div>
+              <div id="kpi-kpp-neto-box" class="growth-box growth-box--up">
+                <span class="growth-box-label">Growth Neto</span>
+                <strong id="kpi-kpp-neto" class="growth-box-val val-up">▲ +8,62%</strong>
+              </div>
+            </div>
           </div>
 
-          <!-- Progress Bar dengan penanda Prognosa & 100% -->
+          <!-- Progress Bar dengan penanda Komitmen & 100% -->
           <div class="kpi-progress-wrap">
             <div class="kpi-progress-track" role="progressbar" id="kpi-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84.22" aria-label="Persentase capaian penerimaan">
               <div id="kpi-progress-fill" class="kpi-progress-fill" style="inline-size: 84.22%;"></div>
-              <div id="kpi-prognosa-marker" class="kpi-progress-marker" style="inset-inline-start: 95.03%;" title="Target Prognosa"></div>
+              <div id="kpi-prognosa-marker" class="kpi-progress-marker" style="inset-inline-start: 95.03%;" title="Target Komitmen"></div>
             </div>
             <div class="kpi-progress-legend">
               <span>0%</span>
-              <span id="kpi-prognosa-legend" class="legend-prognosa">Prognosa 95,03%</span>
+              <span id="kpi-prognosa-legend" class="legend-prognosa">Komitmen 95,03%</span>
               <span>100%</span>
             </div>
           </div>
 
-          <!-- Benchmark Kanwil & Nasional -->
+          <!-- Benchmark Kanwil & Nasional beserta Growth Bruto & Neto -->
           <div class="kpi-benchmark-grid">
             <div class="benchmark-card">
-              <span class="benchmark-label">Capaian Kanwil</span>
+              <div class="benchmark-head">
+                <span class="benchmark-label">Capaian Kanwil</span>
+                <span id="kpi-rank-kanwil" class="benchmark-rank" hidden></span>
+              </div>
               <strong id="kpi-kanwil-pct" class="benchmark-val">83,75%</strong>
-              <span id="kpi-kanwil-diff" class="benchmark-diff benchmark-diff--up">▲ +0,47% di atas Kanwil</span>
+              <div class="benchmark-growth-row" aria-label="Growth Kanwil">
+                <div class="bg-metric">
+                  <span class="bg-label">Growth Bruto</span>
+                  <strong id="kpi-kanwil-bruto" class="bg-val val-up">▲ +9,18%</strong>
+                </div>
+                <div class="bg-metric">
+                  <span class="bg-label">Growth Neto</span>
+                  <strong id="kpi-kanwil-neto" class="bg-val val-up">▲ +6,34%</strong>
+                </div>
+              </div>
             </div>
             <div class="benchmark-card">
-              <span class="benchmark-label">Capaian Nasional</span>
+              <div class="benchmark-head">
+                <span class="benchmark-label">Capaian Nasional</span>
+                <span id="kpi-rank-nasional" class="benchmark-rank" hidden></span>
+              </div>
               <strong id="kpi-nasional-pct" class="benchmark-val">89,52%</strong>
-              <span id="kpi-nasional-diff" class="benchmark-diff benchmark-diff--down">▼ -5,30% dari Nasional</span>
+              <div class="benchmark-growth-row" aria-label="Growth Nasional">
+                <div class="bg-metric">
+                  <span class="bg-label">Growth Bruto</span>
+                  <strong id="kpi-nasional-bruto" class="bg-val val-up">▲ +7,85%</strong>
+                </div>
+                <div class="bg-metric">
+                  <span class="bg-label">Growth Neto</span>
+                  <strong id="kpi-nasional-neto" class="bg-val val-down">▼ -1,42%</strong>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -143,12 +180,12 @@
           </article>
 
           <article class="kpi-metric-card kpi-metric-card--warn">
-            <span id="kpi-prognosa-label" class="kpi-metric-label">Prognosa untuk mencapai 95,03%</span>
+            <span id="kpi-prognosa-label" class="kpi-metric-label">Kebutuhan untuk mencapai Komitmen 95,03%</span>
             <strong id="kpi-prognosa-full" class="kpi-metric-amount kpi-amount--warn">-Rp 443.539.658.597</strong>
           </article>
 
           <article class="kpi-metric-card kpi-metric-card--danger">
-            <span class="kpi-metric-label">Kebutuhan untuk mencapai 100%</span>
+            <span class="kpi-metric-label">Kebutuhan untuk mencapai Target 100%</span>
             <strong id="kpi-kebutuhan-full" class="kpi-metric-amount kpi-amount--danger">-Rp 647.457.941.802</strong>
           </article>
         </div>
@@ -260,13 +297,15 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>
-        <strong>Monitoring KPP 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
-      </p>
-      <p class="footer-note">
-        Halaman ini bersifat <em>noindex</em> dan tidak menyimpan data Wajib Pajak, NPWP, maupun kontak internal.
-        <button type="button" id="lock-again-btn" class="link-btn" hidden>Kunci Sesi PIN</button>
-      </p>
+      <div class="footer-left">
+        <p>
+          <strong>Monitoring KPP 707</strong> &bull; Skema Hybrid (Web Statis Ringan + Microsoft 365).
+        </p>
+        <p class="footer-note">
+          Halaman ini bersifat <em>noindex</em> dan tidak menyimpan data Wajib Pajak maupun NPWP.
+          <button type="button" id="lock-again-btn" class="link-btn" hidden>Kunci Sesi PIN</button>
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -503,21 +542,61 @@
           <input id="in-pen-realisasi" type="number" step="1" min="0" required>
         </div>
         <div class="penerimaan-field">
-          <label for="in-pen-prognosa">Target Prognosa (%)</label>
+          <label for="in-pen-prognosa">Target Komitmen (%)</label>
           <input id="in-pen-prognosa" type="number" step="0.01" min="0" max="200" required>
         </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-date-title">Tanggal Judul (misal: 30 Desember 2026)</label>
+          <input id="in-pen-date-title" type="text" required>
+        </div>
+
+        <div class="penerimaan-form-section">Growth KPP Pontianak Timur</div>
+        <div class="penerimaan-field">
+          <label for="in-pen-kpp-bruto">Growth Bruto KPP (%)</label>
+          <input id="in-pen-kpp-bruto" type="number" step="0.01" placeholder="Contoh: 12.45 atau -2.10">
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-kpp-neto">Growth Neto KPP (%)</label>
+          <input id="in-pen-kpp-neto" type="number" step="0.01" placeholder="Contoh: 8.62 atau -1.50">
+        </div>
+
+        <div class="penerimaan-form-section">Capaian &amp; Growth Kanwil</div>
         <div class="penerimaan-field">
           <label for="in-pen-kanwil">Capaian Kanwil (%)</label>
           <input id="in-pen-kanwil" type="number" step="0.01" min="0" max="200" required>
         </div>
         <div class="penerimaan-field">
+          <label for="in-pen-rank-kanwil">Ranking Kanwil</label>
+          <input id="in-pen-rank-kanwil" type="text" placeholder="Contoh: 3 atau #3">
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-kanwil-bruto">Growth Bruto Kanwil (%)</label>
+          <input id="in-pen-kanwil-bruto" type="number" step="0.01" placeholder="Contoh: 9.18 atau -1.20">
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-kanwil-neto">Growth Neto Kanwil (%)</label>
+          <input id="in-pen-kanwil-neto" type="number" step="0.01" placeholder="Contoh: 6.34 atau -0.80">
+        </div>
+
+        <div class="penerimaan-form-section">Capaian &amp; Growth Nasional</div>
+        <div class="penerimaan-field">
           <label for="in-pen-nasional">Capaian Nasional (%)</label>
           <input id="in-pen-nasional" type="number" step="0.01" min="0" max="200" required>
         </div>
         <div class="penerimaan-field">
-          <label for="in-pen-date-title">Tanggal Judul (misal: 15 Desember 2026)</label>
-          <input id="in-pen-date-title" type="text" required>
+          <label for="in-pen-rank-nasional">Ranking Nasional</label>
+          <input id="in-pen-rank-nasional" type="text" placeholder="Contoh: 145 atau #145">
         </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-nasional-bruto">Growth Bruto Nasional (%)</label>
+          <input id="in-pen-nasional-bruto" type="number" step="0.01" placeholder="Contoh: 7.85 atau -0.50">
+        </div>
+        <div class="penerimaan-field">
+          <label for="in-pen-nasional-neto">Growth Neto Nasional (%)</label>
+          <input id="in-pen-nasional-neto" type="number" step="0.01" placeholder="Contoh: -1.42 atau 5.10">
+        </div>
+
+        <div class="penerimaan-form-section">Label &amp; Sumber Data</div>
         <div class="penerimaan-field penerimaan-field--full">
           <label for="in-pen-realisasi-label">Label Realisasi</label>
           <input id="in-pen-realisasi-label" type="text" required>
@@ -541,7 +620,7 @@
   <!-- Live region & Toast notifikasi (mendukung tombol Batalkan/Undo di top-layer) -->
   <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden></div>
 
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./config.js?v=12"></script>
+  <script src="./app.js?v=12"></script>
 </body>
 </html>

@@ -45,14 +45,22 @@ window.PORTAL_CONFIG = {
   // ==========================================================================
   penerimaan: {
     title: "Penerimaan KPP Pontianak Timur",
-    dateTitle: "15 Desember 2026",
-    target: 4102263588000,
-    realisasi: 3454805646198,
-    realisasiLabel: "Realisasi s.d. 14 Desember 2026",
+    dateTitle: "30 Desember 2026",
+    target: 4105790900000,
+    realisasi: 3834947185608,
+    realisasiLabel: "Realisasi s.d. 30 Desember 2026",
     prognosaPct: 95.03,
-    nasionalPct: 89.52,
-    kanwilPct: 83.75,
-    sourceText: "Coretax, 15 Desember 2026 Pukul 07.30",
+    nasionalPct: 97.30,
+    kanwilPct: 91.78,
+    rankingKanwil: "3",
+    rankingNasional: "145",
+    growthBrutoKpp: 12.45,
+    growthNetoKpp: 8.62,
+    growthBrutoKanwil: 9.18,
+    growthNetoKanwil: 6.34,
+    growthBrutoNasional: 7.85,
+    growthNetoNasional: -1.42,
+    sourceText: "Coretax, 30 Desember 2026 Pukul 17.00",
     slogan: "PPM Terjaga, PKM Tergali, PBP Berkembang, Penerimaan Gemilang"
   },
 
@@ -128,7 +136,7 @@ window.PORTAL_CONFIG = {
       description: "Rekap pendaftaran NPWP baru, aktivasi, dan pengukuhan PKP.",
       actionLabel: "Buka Rekap",
       platform: "Excel Online",
-      url: "https://kemenkeu.sharepoint.com/:x:/r/sites/PontimEnsiklopedia/Shared%20Documents/Share%20Doc%20224/Seksi%20Pelayanan/Surat%20Masuk%20Jatuh%20Tempo%202025.xlsx?d=w617b379c6340457280178a76a1d55bbd&csf=1&web=1&e=kKvdOw",
+      url: "https://kemenkeu.sharepoint.com/:x:/s/PontimEnsiklopedia/EWninosoZX5MmpFfhV4Z1oIB4yzYwmQt-EMA_5GEuInucw?e=aQ2MJV",
       keywords: ["pkp", "npwp", "pendaftaran", "aktivasi", "pengukuhan"]
     },
     {

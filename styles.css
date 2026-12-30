@@ -1707,6 +1707,13 @@ body {
    - Menyembunyikan pencarian, FAQ, dan footer agar fokus di layar monitor.
    - Menonjolkan jam & tanggal berjalan.
    ============================================================================ */
+:root:has(body.tv-mode) {
+  background-color: var(--navy-950);
+  color-scheme: dark;
+  scrollbar-color: #1d447b #071528;
+  scrollbar-width: thin;
+}
+
 body.tv-mode {
   background-color: var(--navy-950);
   color: #ffffff;
@@ -1717,8 +1724,13 @@ body.tv-mode .container {
 }
 
 body.tv-mode .site-header {
-  padding-block: 1.5rem;
+  padding-block: 0.95rem;
   background: var(--navy-900);
+}
+
+body.tv-mode .main-content {
+  padding-block: 1rem 2.5rem;
+  gap: 3rem;
 }
 
 body.tv-mode .brand-text h1 {
@@ -1836,6 +1848,7 @@ body.tv-mode .piket-role-list {
 }
 
 .kpi-hero-card {
+  container: hero / inline-size;
   background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-800) 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
@@ -1843,7 +1856,7 @@ body.tv-mode .piket-role-list {
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.05rem;
   border: 2px solid rgba(245, 183, 0, 0.35);
 }
 
@@ -1872,25 +1885,90 @@ body.tv-mode .piket-role-list {
   border: 1px solid rgba(245, 183, 0, 0.45);
 }
 
+.kpi-hero-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+@container hero (inline-size >= 420px) {
+  .kpi-hero-main {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+    gap: 1.05rem;
+  }
+}
+
 .kpi-hero-value-wrap {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .kpi-hero-value {
-  font-size: clamp(2.4rem, 6vw, 3.4rem);
-  line-height: 1.05;
+  font-size: clamp(2.4rem, 5.2vw, 3.5rem);
+  line-height: 1.02;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: var(--gold-400);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .kpi-hero-sub {
   font-size: 0.92rem;
   color: rgba(255, 255, 255, 0.78);
+}
+
+.kpp-growth-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.growth-box {
+  background: rgba(7, 21, 40, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.6rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-inline-size: 0;
+}
+
+.growth-box--up {
+  border-color: rgba(52, 211, 153, 0.32);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(7, 21, 40, 0.45) 100%);
+}
+
+.growth-box--down {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, rgba(7, 21, 40, 0.45) 100%);
+}
+
+.growth-box-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.74);
+  white-space: nowrap;
+}
+
+.growth-box-val {
+  font-size: clamp(0.98rem, 1.45vw, 1.25rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.val-up {
+  color: #6ee7b7;
+}
+
+.val-down {
+  color: #fca5a5;
 }
 
 .kpi-progress-wrap {
@@ -1939,19 +2017,34 @@ body.tv-mode .piket-role-list {
 
 .kpi-benchmark-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 0.65rem;
   margin-block-start: auto;
+}
+
+@container hero (inline-size >= 380px) {
+  .kpi-benchmark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .benchmark-card {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  padding: 0.78rem 0.88rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
+  min-inline-size: 0;
+}
+
+.benchmark-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
 }
 
 .benchmark-label {
@@ -1959,24 +2052,71 @@ body.tv-mode .piket-role-list {
   color: rgba(255, 255, 255, 0.78);
 }
 
+.benchmark-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(245, 183, 0, 0.22);
+  border: 1px solid rgba(245, 183, 0, 0.5);
+  color: var(--gold-400);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.benchmark-rank[hidden] {
+  display: none;
+}
+
+body.tv-mode .benchmark-rank {
+  font-size: 0.88rem;
+  padding: 0.18rem 0.65rem;
+}
+
 .benchmark-val {
-  font-size: 1.2rem;
+  font-size: 1.35rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: #ffffff;
+  line-height: 1.2;
 }
 
-.benchmark-diff {
-  font-size: 0.74rem;
-  font-weight: 700;
+.benchmark-growth-row {
+  margin-block-start: 0.35rem;
+  padding-block-start: 0.55rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.13);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.bg-metric {
+  background: rgba(7, 21, 40, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 7px;
+  padding: 0.36rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-inline-size: 0;
+}
+
+.bg-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.68);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.bg-val {
+  font-size: 0.84rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-}
-
-.benchmark-diff--up {
-  color: #6ee7b7;
-}
-
-.benchmark-diff--down {
-  color: #fca5a5;
+  white-space: nowrap;
 }
 
 .kpi-metrics-grid {
@@ -2136,6 +2276,18 @@ body.tv-mode .piket-role-list {
   background: var(--bg-surface);
 }
 
+.penerimaan-form-section {
+  grid-column: 1 / -1;
+  margin-block-start: 0.35rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--border-color);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy-700);
+}
+
 .penerimaan-dialog-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2156,13 +2308,23 @@ body.tv-mode .piket-role-list {
 
 @media (min-width: 960px) {
   .penerimaan-layout {
-    grid-template-columns: 1.05fr 1.35fr;
+    grid-template-columns: 1.12fr 1.28fr;
   }
 }
 
 /* Mode TV untuk Dashboard Penerimaan */
 body.tv-mode #edit-penerimaan-btn {
   display: none;
+}
+
+@media (min-width: 960px) {
+  body.tv-mode .penerimaan-section {
+    min-block-size: calc(100dvh - 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block-end: 1rem;
+  }
 }
 
 body.tv-mode .kpi-hero-card {
@@ -2172,15 +2334,19 @@ body.tv-mode .kpi-hero-card {
 }
 
 body.tv-mode .kpi-hero-value {
-  font-size: 4.25rem;
+  font-size: clamp(2.8rem, 4.4vw, 4.1rem);
+}
+
+body.tv-mode .growth-box-val {
+  font-size: clamp(1.08rem, 1.55vw, 1.38rem);
 }
 
 body.tv-mode .benchmark-val {
   font-size: 1.65rem;
 }
 
-body.tv-mode .benchmark-diff {
-  font-size: 0.95rem;
+body.tv-mode .bg-val {
+  font-size: 0.96rem;
 }
 
 body.tv-mode .kpi-metric-card {
@@ -2228,4 +2394,59 @@ body.tv-mode .penerimaan-source {
 body.tv-mode .penerimaan-slogan {
   font-size: 1rem;
   padding: 0.5rem 1.2rem;
+}
+
+/* ============================================================================
+   KREDIT PEMBUAT (FOOTER & WATERMARK HALUS MODE TV)
+   ============================================================================ */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(245, 183, 0, 0.12);
+  border: 1px solid rgba(245, 183, 0, 0.35);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.footer-credit strong {
+  color: var(--gold-400);
+  font-weight: 800;
+}
+
+.credit-sep {
+  opacity: 0.55;
+}
+
+.tv-watermark {
+  display: none;
+}
+
+body.tv-mode .tv-watermark {
+  display: block;
+  position: fixed;
+  inset-block-end: 0.85rem;
+  inset-inline-start: 1.25rem;
+  z-index: 50;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(7, 21, 40, 0.72);
+  border: 1px solid rgba(245, 183, 0, 0.28);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+body.tv-mode .tv-watermark strong {
+  color: var(--gold-400);
 }

@@ -67,22 +67,38 @@
     inPenTarget: document.getElementById("in-pen-target"),
     inPenRealisasi: document.getElementById("in-pen-realisasi"),
     inPenPrognosa: document.getElementById("in-pen-prognosa"),
+    inPenKppBruto: document.getElementById("in-pen-kpp-bruto"),
+    inPenKppNeto: document.getElementById("in-pen-kpp-neto"),
     inPenKanwil: document.getElementById("in-pen-kanwil"),
+    inPenKanwilBruto: document.getElementById("in-pen-kanwil-bruto"),
+    inPenKanwilNeto: document.getElementById("in-pen-kanwil-neto"),
     inPenNasional: document.getElementById("in-pen-nasional"),
+    inPenNasionalBruto: document.getElementById("in-pen-nasional-bruto"),
+    inPenNasionalNeto: document.getElementById("in-pen-nasional-neto"),
+    inPenRankKanwil: document.getElementById("in-pen-rank-kanwil"),
+    inPenRankNasional: document.getElementById("in-pen-rank-nasional"),
     inPenDateTitle: document.getElementById("in-pen-date-title"),
     inPenRealisasiLabel: document.getElementById("in-pen-realisasi-label"),
     inPenSource: document.getElementById("in-pen-source"),
     penerimaanCalcPreview: document.getElementById("penerimaan-calc-preview"),
     kpiStatusChip: document.getElementById("kpi-status-chip"),
     kpiCapaianPct: document.getElementById("kpi-capaian-pct"),
+    kpiKppBrutoBox: document.getElementById("kpi-kpp-bruto-box"),
+    kpiKppBruto: document.getElementById("kpi-kpp-bruto"),
+    kpiKppNetoBox: document.getElementById("kpi-kpp-neto-box"),
+    kpiKppNeto: document.getElementById("kpi-kpp-neto"),
     kpiProgressbar: document.getElementById("kpi-progressbar"),
     kpiProgressFill: document.getElementById("kpi-progress-fill"),
     kpiPrognosaMarker: document.getElementById("kpi-prognosa-marker"),
     kpiPrognosaLegend: document.getElementById("kpi-prognosa-legend"),
     kpiKanwilPct: document.getElementById("kpi-kanwil-pct"),
-    kpiKanwilDiff: document.getElementById("kpi-kanwil-diff"),
+    kpiKanwilBruto: document.getElementById("kpi-kanwil-bruto"),
+    kpiKanwilNeto: document.getElementById("kpi-kanwil-neto"),
+    kpiRankKanwil: document.getElementById("kpi-rank-kanwil"),
     kpiNasionalPct: document.getElementById("kpi-nasional-pct"),
-    kpiNasionalDiff: document.getElementById("kpi-nasional-diff"),
+    kpiNasionalBruto: document.getElementById("kpi-nasional-bruto"),
+    kpiNasionalNeto: document.getElementById("kpi-nasional-neto"),
+    kpiRankNasional: document.getElementById("kpi-rank-nasional"),
     kpiTargetShort: document.getElementById("kpi-target-short"),
     kpiTargetFull: document.getElementById("kpi-target-full"),
     kpiRealisasiLabel: document.getElementById("kpi-realisasi-label"),
@@ -1420,6 +1436,25 @@
     return `${idDecFmt.format(Number(val) || 0)}%`;
   }
 
+  function formatGrowth(val) {
+    const n = Number(val) || 0;
+    const up = n >= 0;
+    return {
+      up,
+      text: `${up ? "▲ +" : "▼ -"}${idDecFmt.format(Math.abs(n))}%`
+    };
+  }
+
+  function applyGrowthToEl(valEl, boxEl, rawVal, baseValClass) {
+    if (!valEl) return;
+    const g = formatGrowth(rawVal);
+    valEl.textContent = g.text;
+    valEl.className = `${baseValClass} ${g.up ? "val-up" : "val-down"}`;
+    if (boxEl) {
+      boxEl.className = `growth-box ${g.up ? "growth-box--up" : "growth-box--down"}`;
+    }
+  }
+
   function loadLocalPenerimaan() {
     try {
       const raw = localStorage.getItem(PENERIMAAN_LOCAL_KEY);
@@ -1474,33 +1509,46 @@
     el.kpiCapaianPct.textContent = formatPct(m.capaianPct);
 
     if (m.capaianPct >= 100) el.kpiStatusChip.textContent = "Tercapai 100% 🎉";
-    else if (m.capaianPct >= m.prognosaPct) el.kpiStatusChip.textContent = "Capai Prognosa";
+    else if (m.capaianPct >= m.prognosaPct) el.kpiStatusChip.textContent = "Capai Komitmen";
     else if (m.capaianPct >= m.kanwilPct) el.kpiStatusChip.textContent = "Di Atas Kanwil";
     else el.kpiStatusChip.textContent = "Kejar Target";
+
+    applyGrowthToEl(el.kpiKppBruto, el.kpiKppBrutoBox, data.growthBrutoKpp, "growth-box-val");
+    applyGrowthToEl(el.kpiKppNeto, el.kpiKppNetoBox, data.growthNetoKpp, "growth-box-val");
 
     const clampedPct = Math.max(0, Math.min(100, m.capaianPct));
     const clampedProg = Math.max(0, Math.min(100, m.prognosaPct));
     el.kpiProgressbar.setAttribute("aria-valuenow", clampedPct.toFixed(2));
     el.kpiProgressFill.style.inlineSize = `${clampedPct.toFixed(2)}%`;
     el.kpiPrognosaMarker.style.insetInlineStart = `${clampedProg.toFixed(2)}%`;
-    el.kpiPrognosaLegend.textContent = `Prognosa ${formatPct(m.prognosaPct)}`;
+    el.kpiPrognosaLegend.textContent = `Komitmen ${formatPct(m.prognosaPct)}`;
 
     el.kpiKanwilPct.textContent = formatPct(m.kanwilPct);
-    const kUp = m.kanwilDiff >= 0;
-    el.kpiKanwilDiff.className = `benchmark-diff ${kUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
-    el.kpiKanwilDiff.textContent = `${kUp ? "▲ +" : "▼ "}${idDecFmt.format(m.kanwilDiff)}% ${kUp ? "di atas" : "dari"} Kanwil`;
+    applyGrowthToEl(el.kpiKanwilBruto, null, data.growthBrutoKanwil, "bg-val");
+    applyGrowthToEl(el.kpiKanwilNeto, null, data.growthNetoKanwil, "bg-val");
+
+    const rkKanwil = String(data.rankingKanwil || "").trim();
+    if (el.kpiRankKanwil) {
+      el.kpiRankKanwil.hidden = !rkKanwil;
+      if (rkKanwil) el.kpiRankKanwil.textContent = `🏅 ${rkKanwil}`;
+    }
 
     el.kpiNasionalPct.textContent = formatPct(m.nasionalPct);
-    const nUp = m.nasionalDiff >= 0;
-    el.kpiNasionalDiff.className = `benchmark-diff ${nUp ? "benchmark-diff--up" : "benchmark-diff--down"}`;
-    el.kpiNasionalDiff.textContent = `${nUp ? "▲ +" : "▼ "}${idDecFmt.format(m.nasionalDiff)}% ${nUp ? "di atas" : "dari"} Nasional`;
+    applyGrowthToEl(el.kpiNasionalBruto, null, data.growthBrutoNasional, "bg-val");
+    applyGrowthToEl(el.kpiNasionalNeto, null, data.growthNetoNasional, "bg-val");
+
+    const rkNasional = String(data.rankingNasional || "").trim();
+    if (el.kpiRankNasional) {
+      el.kpiRankNasional.hidden = !rkNasional;
+      if (rkNasional) el.kpiRankNasional.textContent = `🏅 ${rkNasional}`;
+    }
 
     el.kpiTargetFull.textContent = formatRupiahFull(m.target);
 
     el.kpiRealisasiLabel.textContent = data.realisasiLabel || "Realisasi";
     el.kpiRealisasiFull.textContent = formatRupiahFull(m.realisasi);
 
-    el.kpiPrognosaLabel.textContent = `Prognosa untuk mencapai ${formatPct(m.prognosaPct)}`;
+    el.kpiPrognosaLabel.textContent = `Kebutuhan untuk mencapai Komitmen ${formatPct(m.prognosaPct)}`;
     el.kpiPrognosaFull.textContent = formatRupiahFull(m.prognosaDiff);
 
     el.kpiKebutuhanFull.textContent = formatRupiahFull(m.kebutuhan100);
@@ -1522,6 +1570,14 @@
     const rows = await res.json();
     const row = Array.isArray(rows) ? rows[0] : null;
     if (!row) return null;
+    const localCache = loadLocalPenerimaan() || {};
+    const fallbackPen = config.penerimaan || {};
+    const pickNum = (cloudVal, key) => {
+      if (cloudVal !== undefined && cloudVal !== null) return Number(cloudVal);
+      if (localCache[key] !== undefined && localCache[key] !== null) return Number(localCache[key]);
+      return Number(fallbackPen[key]) || 0;
+    };
+
     return {
       title: row.title,
       dateTitle: row.date_title,
@@ -1531,6 +1587,14 @@
       prognosaPct: Number(row.prognosa_pct),
       nasionalPct: Number(row.nasional_pct),
       kanwilPct: Number(row.kanwil_pct),
+      rankingKanwil: row.ranking_kanwil || "",
+      rankingNasional: row.ranking_nasional || "",
+      growthBrutoKpp: pickNum(row.growth_bruto_kpp, "growthBrutoKpp"),
+      growthNetoKpp: pickNum(row.growth_neto_kpp, "growthNetoKpp"),
+      growthBrutoKanwil: pickNum(row.growth_bruto_kanwil, "growthBrutoKanwil"),
+      growthNetoKanwil: pickNum(row.growth_neto_kanwil, "growthNetoKanwil"),
+      growthBrutoNasional: pickNum(row.growth_bruto_nasional, "growthBrutoNasional"),
+      growthNetoNasional: pickNum(row.growth_neto_nasional, "growthNetoNasional"),
       sourceText: row.source_text,
       slogan: row.slogan
     };
@@ -1540,32 +1604,55 @@
     const sb = getSupabaseConfig();
     if (!sb) return { mode: "local" };
     const token = await getValidAccessToken();
-    if (!token) return { mode: "unauthenticated" };
+
+    const baseRow = {
+      id: "latest",
+      title: data.title,
+      date_title: data.dateTitle,
+      target: data.target,
+      realisasi: data.realisasi,
+      realisasi_label: data.realisasiLabel,
+      prognosa_pct: data.prognosaPct,
+      nasional_pct: data.nasionalPct,
+      kanwil_pct: data.kanwilPct,
+      ranking_kanwil: data.rankingKanwil || "",
+      ranking_nasional: data.rankingNasional || "",
+      source_text: data.sourceText,
+      slogan: data.slogan
+    };
+
+    const fullRow = {
+      ...baseRow,
+      growth_bruto_kpp: Number(data.growthBrutoKpp) || 0,
+      growth_neto_kpp: Number(data.growthNetoKpp) || 0,
+      growth_bruto_kanwil: Number(data.growthBrutoKanwil) || 0,
+      growth_neto_kanwil: Number(data.growthNetoKanwil) || 0,
+      growth_bruto_nasional: Number(data.growthBrutoNasional) || 0,
+      growth_neto_nasional: Number(data.growthNetoNasional) || 0
+    };
 
     const url = `${sb.url}/rest/v1/${encodeURIComponent(sb.penerimaanTable)}?on_conflict=id`;
+    const headers = {
+      ...buildSupabaseHeaders(token),
+      Prefer: "resolution=merge-duplicates,return=minimal"
+    };
+
     const res = await fetch(url, {
       method: "POST",
-      headers: {
-        ...buildSupabaseHeaders(token),
-        Prefer: "resolution=merge-duplicates,return=minimal"
-      },
-      body: JSON.stringify([{
-        id: "latest",
-        title: data.title,
-        date_title: data.dateTitle,
-        target: data.target,
-        realisasi: data.realisasi,
-        realisasi_label: data.realisasiLabel,
-        prognosa_pct: data.prognosaPct,
-        nasional_pct: data.nasionalPct,
-        kanwil_pct: data.kanwilPct,
-        source_text: data.sourceText,
-        slogan: data.slogan
-      }])
+      headers,
+      body: JSON.stringify([fullRow])
     });
 
-    if (!res.ok) return { mode: "error" };
-    return { mode: "synced" };
+    if (res.ok) return { mode: "synced" };
+
+    // Fallback aman bila 6 kolom growth belum ditambahkan di tabel Supabase
+    const fallbackRes = await fetch(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify([baseRow])
+    });
+    if (fallbackRes.ok) return { mode: "partial_schema" };
+    return { mode: "error" };
   }
 
   async function initPenerimaanDashboard() {
@@ -1599,7 +1686,7 @@
       };
       const m = computePenerimaanMetrics(draft);
       el.penerimaanCalcPreview.textContent =
-        `Capaian: ${formatPct(m.capaianPct)} • Prognosa ${formatPct(m.prognosaPct)}: ${formatRupiahShort(m.prognosaDiff)} • Kebutuhan 100%: ${formatRupiahShort(m.kebutuhan100)}`;
+        `Capaian: ${formatPct(m.capaianPct)} • Komitmen ${formatPct(m.prognosaPct)}: ${formatRupiahShort(m.prognosaDiff)} • Kebutuhan 100%: ${formatRupiahShort(m.kebutuhan100)}`;
     }
 
     [el.inPenTarget, el.inPenRealisasi, el.inPenPrognosa, el.inPenKanwil, el.inPenNasional].forEach((inp) => {
@@ -1611,8 +1698,16 @@
       el.inPenTarget.value = latest.target;
       el.inPenRealisasi.value = latest.realisasi;
       el.inPenPrognosa.value = latest.prognosaPct;
+      if (el.inPenKppBruto) el.inPenKppBruto.value = latest.growthBrutoKpp ?? 0;
+      if (el.inPenKppNeto) el.inPenKppNeto.value = latest.growthNetoKpp ?? 0;
       el.inPenKanwil.value = latest.kanwilPct;
+      if (el.inPenKanwilBruto) el.inPenKanwilBruto.value = latest.growthBrutoKanwil ?? 0;
+      if (el.inPenKanwilNeto) el.inPenKanwilNeto.value = latest.growthNetoKanwil ?? 0;
       el.inPenNasional.value = latest.nasionalPct;
+      if (el.inPenNasionalBruto) el.inPenNasionalBruto.value = latest.growthBrutoNasional ?? 0;
+      if (el.inPenNasionalNeto) el.inPenNasionalNeto.value = latest.growthNetoNasional ?? 0;
+      if (el.inPenRankKanwil) el.inPenRankKanwil.value = latest.rankingKanwil || "";
+      if (el.inPenRankNasional) el.inPenRankNasional.value = latest.rankingNasional || "";
       el.inPenDateTitle.value = latest.dateTitle;
       el.inPenRealisasiLabel.value = latest.realisasiLabel;
       el.inPenSource.value = latest.sourceText;
@@ -1631,8 +1726,16 @@
         realisasi: Number(el.inPenRealisasi.value) || 0,
         realisasiLabel: el.inPenRealisasiLabel.value.trim() || fallback.realisasiLabel,
         prognosaPct: Number(el.inPenPrognosa.value) || 95.03,
+        growthBrutoKpp: Number(el.inPenKppBruto?.value) || 0,
+        growthNetoKpp: Number(el.inPenKppNeto?.value) || 0,
         kanwilPct: Number(el.inPenKanwil.value) || 0,
+        growthBrutoKanwil: Number(el.inPenKanwilBruto?.value) || 0,
+        growthNetoKanwil: Number(el.inPenKanwilNeto?.value) || 0,
         nasionalPct: Number(el.inPenNasional.value) || 0,
+        growthBrutoNasional: Number(el.inPenNasionalBruto?.value) || 0,
+        growthNetoNasional: Number(el.inPenNasionalNeto?.value) || 0,
+        rankingKanwil: el.inPenRankKanwil ? el.inPenRankKanwil.value.trim() : "",
+        rankingNasional: el.inPenRankNasional ? el.inPenRankNasional.value.trim() : "",
         sourceText: el.inPenSource.value.trim() || fallback.sourceText,
         slogan: fallback.slogan
       };
@@ -1645,6 +1748,8 @@
       if (res.mode === "synced") {
         if (el.penerimaanCloudPill) el.penerimaanCloudPill.hidden = false;
         showToast("Data penerimaan diperbarui (☁️ Tersinkron ke semua HP & PC).");
+      } else if (res.mode === "partial_schema") {
+        showToast("Angka utama tersinkron. Jalankan ALTER TABLE di Supabase untuk sync kolom Growth.", { duration: 5000 });
       } else if (res.mode === "unauthenticated") {
         showToast("Data penerimaan tersimpan lokal. Login Koordinator di Kelola Jadwal untuk sync cloud.");
       } else {

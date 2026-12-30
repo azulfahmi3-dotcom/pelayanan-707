@@ -2320,10 +2320,7 @@ body.tv-mode #edit-penerimaan-btn {
 
 @media (min-width: 960px) {
   body.tv-mode .penerimaan-section {
-    min-block-size: calc(100dvh - 108px);
-    display: flex;
-    flex-direction: column;
-    padding-block: 1.15rem 1.35rem;
+    padding-block: 1.15rem 1.5rem;
   }
 
   body.tv-mode .penerimaan-section > .section-header {
@@ -2331,10 +2328,7 @@ body.tv-mode #edit-penerimaan-btn {
   }
 
   body.tv-mode .penerimaan-section > .penerimaan-layout {
-    flex: 1 1 auto;
-    max-block-size: 740px;
-    align-items: stretch;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   body.tv-mode .penerimaan-section > .penerimaan-footer {
@@ -2345,12 +2339,12 @@ body.tv-mode #edit-penerimaan-btn {
 body.tv-mode .kpi-hero-card {
   background: linear-gradient(145deg, #0e2545 0%, #163a6b 100%);
   border-color: var(--gold-500);
-  padding: 1.75rem 1.85rem;
-  justify-content: space-between;
+  padding: 1.65rem 1.75rem;
+  gap: 1.15rem;
 }
 
 body.tv-mode .kpi-benchmark-grid {
-  margin-block-start: 0;
+  margin-block-start: 0.25rem;
 }
 
 body.tv-mode .kpi-hero-value {

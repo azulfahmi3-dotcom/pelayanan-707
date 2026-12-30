@@ -2320,7 +2320,8 @@ body.tv-mode #edit-penerimaan-btn {
 
 @media (min-width: 960px) {
   body.tv-mode .penerimaan-section {
-    padding-block: 1.15rem 1.5rem;
+    min-block-size: calc(100dvh - 108px);
+    padding-block: 1.25rem 1.5rem;
   }
 
   body.tv-mode .penerimaan-section > .section-header {
